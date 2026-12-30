@@ -8,6 +8,7 @@ GitHub Pages serves the `main` branch as it is, so built pages are committed too
 - `src/`: what each page says. Edit these, not the built `.html` files.
 - `tools/build.py`: puts the shared header and footer around each page. Run it after changing `src/`.
 - `assets/`: styles, scripts, the font and pictures.
+- `brand/`: the KosmicApps icon, with a 1024px PNG for uploading elsewhere.
 - `tools/screenshots/`: takes the KosmicMail screenshots, using invented mail.
 
 To look at the site locally:
