@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Runs CosmicMail against the invented mail in mail.py, for screenshots.
+# Runs KosmicMail against the invented mail in mail.py, for screenshots.
 #
 #   ./screenshots.sh server            start the IMAP server (leave it running)
-#   ./screenshots.sh app [APP_REPO]    launch CosmicMail with a separate profile
+#   ./screenshots.sh app [APP_REPO]    launch KosmicMail with a separate profile
 #
 # Everything is kept in ./work: the certificate, and the app's own data, cache and
 # config folders. Your real accounts and mail are never read or changed.
@@ -15,7 +15,7 @@ mkdir -p "$work"
 certificate() {
     [[ -f "$work/localhost.pem" ]] && return
     echo "Making a local certificate authority and a certificate for localhost"
-    openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=CosmicMail screenshots CA" \
+    openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj "/CN=KosmicMail screenshots CA" \
         -addext "basicConstraints=critical,CA:TRUE" -addext "keyUsage=critical,keyCertSign,cRLSign" \
         -keyout "$work/ca-key.pem" -out "$work/ca.pem" 2>/dev/null
     openssl req -newkey rsa:2048 -nodes -subj "/CN=localhost" \
@@ -36,22 +36,22 @@ app)
     certificate
     app="${2:-$here/../../../cosmic-ext-mail}"
     # The app is single-instance: a launch while any copy runs just hands over to it.
-    if busctl --user status app.cosmicmail.Mail >/dev/null 2>&1; then
-        echo "CosmicMail is already running. Quit it from the tray first, or this launch hands over to it." >&2
+    if busctl --user status com.kosmicapps.Mail >/dev/null 2>&1; then
+        echo "KosmicMail is already running. Quit it from the tray first, or this launch hands over to it." >&2
         exit 1
     fi
     profile="$work/profile"
     mkdir -p "$profile/data" "$profile/cache" "$profile/config"
-    # Keep the desktop's theme, but not CosmicMail's own settings.
+    # Keep the desktop's theme, but not KosmicMail's own settings.
     if [[ ! -e "$profile/config/cosmic" ]]; then
         mkdir -p "$profile/config/cosmic"
         for dir in "${XDG_CONFIG_HOME:-$HOME/.config}"/cosmic/*; do
-            [[ "$(basename "$dir")" == app.cosmicmail.Mail ]] && continue
+            [[ "$(basename "$dir")" == com.kosmicapps.Mail ]] && continue
             ln -s "$dir" "$profile/config/cosmic/"
         done
     fi
     cd "$app"
-    exec systemd-run --user --scope --quiet --collect --unit="app-app.cosmicmail.Mail-screenshots-$$.scope" \
+    exec systemd-run --user --scope --quiet --collect --unit="app-com.kosmicapps.Mail-screenshots-$$.scope" \
         env SSL_CERT_FILE="$work/ca-bundle.pem" \
         XDG_DATA_HOME="$profile/data" XDG_CACHE_HOME="$profile/cache" XDG_CONFIG_HOME="$profile/config" \
         cargo run --release --locked

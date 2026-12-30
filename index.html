@@ -1,237 +1,196 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-mode="dark" data-accent="aqua">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CosmicMail: a mail client crafted for COSMIC</title>
-  <meta name="description" content="CosmicMail is a fast, native, open-source mail client for the COSMIC desktop. Gmail, Outlook and any IMAP account, straight from your provider to your computer.">
-  <meta name="theme-color" content="#0c1424">
+  <title>KosmicApps: apps for the COSMIC desktop</title>
+  <meta name="description" content="Free, open source apps designed and built for the COSMIC desktop. KosmicMail for your email, and KosmicWorkspace for the web apps you work in.">
+  <link rel="canonical" href="https://kosmicapps.com/">
+  <meta property="og:url" content="https://kosmicapps.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KosmicApps">
+  <meta property="og:title" content="KosmicApps: apps for the COSMIC desktop">
+  <meta property="og:description" content="Free, open source apps designed and built for the COSMIC desktop. KosmicMail for your email, and KosmicWorkspace for the web apps you work in.">
+  <meta property="og:image" content="https://kosmicapps.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KosmicApps: apps that feel at home on COSMIC">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://cosmicmail.app/">
-  <meta property="og:title" content="CosmicMail: a mail client crafted for COSMIC">
-  <meta property="og:description" content="A fast, native, open-source mail client for the COSMIC desktop.">
-  <meta property="og:image" content="https://cosmicmail.app/assets/img/og.png">
-  <meta name="twitter:card" content="summary_large_image">
+  <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
-<header class="top" id="top">
-  <div class="top-in">
-    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="28" height="28">CosmicMail</a>
+<header class="panel">
+  <div class="wrap panel-in">
+    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="30" height="30">KosmicApps</a>
     <nav aria-label="Main">
-      <a href="#tour">Features</a>
-      <a href="#privacy">Privacy</a>
-      <a href="https://github.com/CosmicMail/CosmicMail">GitHub</a>
-      <a class="pill" href="#download">Download</a>
+      <a href="/mail/">Mail</a>
+      <a href="/workspace/">Workspace</a>
+      <a href="/#how">How we build</a>
+      <a href="https://github.com/KosmicApps">GitHub</a>
     </nav>
+    <span class="clock" aria-hidden="true"></span>
+    <a class="get" href="/#install">Install</a>
   </div>
 </header>
-
 <main id="main">
-
 <section class="hero">
-  <h1><span class="line rise d1">A mail client</span><span class="line rise d2">crafted for <span class="hl">COSMIC.</span></span></h1>
-  <p class="lede rise d3">A fast, native mail client for Gmail, Outlook and any IMAP account. It talks straight to your provider, keeps your mail on your computer, and looks like it came with your desktop.</p>
-  <div class="actions rise d4">
-    <a class="button" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>Download for Linux</a>
-    <a class="textlink" href="#tour">Take the tour <span>&rarr;</span></a>
-  </div>
-  <p class="meta rise d5">Version 0.3.1 &middot; .deb, .rpm and AppImage &middot; Free and open source</p>
-  <div class="stage">
-    <div class="window" id="window"><img src="/assets/img/shots/inbox-newsletter.webp" srcset="/assets/img/shots/inbox-newsletter-1200.webp 1200w, /assets/img/shots/inbox-newsletter.webp 2337w" sizes="(max-width: 1328px) 100vw, 1280px" width="2337" height="1485" alt="CosmicMail with two accounts in the sidebar, an inbox, and a bookshop newsletter open in the reader" fetchpriority="high"></div>
-  </div>
-</section>
-<div class="stage-foot"></div>
-
-<section class="tour" id="tour">
-  <div class="tour-in">
-    <div>
-      <p class="kicker">A closer look</p>
-      <h2 class="section-title">Everything you need. Nothing you don't.</h2>
-      <div class="steps">
-        <div class="rail" aria-hidden="true"><i id="rail"></i></div>
-        <article class="step on" data-shot="0" data-mark="69.45,4.85,29.95,94.14">
-          <div class="card-step">
-            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M15 19v-1a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v1"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M16 11h6"/></svg></span>
-            <span class="num">01 <b>/ 08</b></span>
-            <h3>Add an account in a minute</h3>
-            <p>Sign in to Gmail or Outlook in your browser, with no passwords typed into the app, or add any IMAP and SMTP server by hand.</p>
-            <ul class="tags"><li>Gmail</li><li>Outlook</li><li>Any IMAP server</li></ul>
-            <img class="inline-shot" src="/assets/img/shots/add-account-1200.webp" width="1200" height="763" alt="The Mail accounts panel, with buttons to sign in with Google or Microsoft, or to add a custom IMAP/SMTP account" loading="lazy">
-          </div>
-        </article>
-        <article class="step" data-shot="1" data-mark="0.60,4.85,15.96,91.72">
-          <div class="card-step">
-            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16M5.5 8h1.5M5.5 11h1.5"/></svg></span>
-            <span class="num">02 <b>/ 08</b></span>
-            <h3>Every account in one sidebar</h3>
-            <p>Home and work sit side by side, each with its own folders, Starred view and unread counts. Collapse the sidebar when you want the room.</p>
-            <ul class="tags"><li>Unread counts</li><li>Folders per account</li></ul>
-            <img class="inline-shot" src="/assets/img/shots/inbox-newsletter-1200.webp" width="1200" height="763" alt="CosmicMail with two accounts in the sidebar, an inbox, and a bookshop newsletter open in the reader" loading="lazy">
-          </div>
-        </article>
-        <article class="step" data-shot="2" data-mark="18.31,10.64,29.31,20.94">
-          <div class="card-step">
-            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h11M4 11h8"/><path d="M8 16h12M8 20h9"/><path d="M4 11v7a2 2 0 0 0 2 2h1"/></svg></span>
-            <span class="num">03 <b>/ 08</b></span>
-            <h3>Conversations stay together</h3>
-            <p>Replies are grouped into threads in the message list. Open one to see every message in order, and collapse it again when you're done.</p>
-            <ul class="tags"><li>Threaded list</li><li>Expand and collapse</li></ul>
-            <img class="inline-shot" src="/assets/img/shots/thread-1200.webp" width="1200" height="763" alt="A two-message conversation expanded in the message list" loading="lazy">
-          </div>
-        </article>
-        <article class="step" data-shot="3" data-mark="50.15,25.19,49.25,35.02">
-          <div class="card-step">
-            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
-            <span class="num">04 <b>/ 08</b></span>
-            <h3>Proper HTML mail, even in the dark</h3>
-            <p>Newsletters and receipts are drawn by a real browser engine, then adapted to your dark theme. Remote images are blocked unless you turn them on.</p>
-            <ul class="tags"><li>Dark-mode aware</li><li>Remote images off</li></ul>
-            <img class="inline-shot" src="/assets/img/shots/weather-1200.webp" width="1200" height="763" alt="An HTML weather newsletter shown in the reader in dark mode" loading="lazy">
-          </div>
-        </article>
-        <article class="step" data-shot="4" data-mark="50.32,23.84,37.66,6.40">
-          <div class="card-step">
-            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m20 11-8.5 8.5a5 5 0 0 1-7-7L13 4a3.3 3.3 0 0 1 4.7 4.7L9.3 17a1.7 1.7 0 0 1-2.3-2.4l7.8-7.8"/></svg></span>
-            <span class="num">05 <b>/ 08</b></span>
-            <h3>Attachments up front</h3>
-            <p>Files are listed above the message with their names and sizes, so nothing hides at the bottom. Click one to save it wherever you like.</p>
-            <ul class="tags"><li>Names and sizes</li><li>Save anywhere</li></ul>
-            <img class="inline-shot" src="/assets/img/shots/attachments-1200.webp" width="1200" height="763" alt="A message with three image attachments listed above the text" loading="lazy">
-          </div>
-        </article>
-        <article class="step" data-shot="5" data-mark="18.31,21.01,29.31,8.42">
-          <div class="card-step">
-            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>
-            <span class="num">06 <b>/ 08</b></span>
-            <h3>Star what you'll need again</h3>
-            <p>Star the tickets, the booking, the thing to reply to later. Starred gathers them from every folder of the account, so they're one click away.</p>
-            <ul class="tags"><li>Every folder</li><li>Per account</li></ul>
-            <img class="inline-shot" src="/assets/img/shots/starred-1200.webp" width="1200" height="763" alt="A starred train ticket email with its PDF attachment" loading="lazy">
-          </div>
-        </article>
-        <article class="step" data-shot="6" data-mark="25.07,15.76,49.85,68.55">
-          <div class="card-step">
-            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>
-            <span class="num">07 <b>/ 08</b></span>
-            <h3>Reply without losing your place</h3>
-            <p>The composer opens over your mail and quotes what you're answering. Choose which account it comes from, add Cc and Bcc when you need them, or save it and finish later.</p>
-            <ul class="tags"><li>Cc and Bcc</li><li>Drafts saved</li></ul>
-            <img class="inline-shot" src="/assets/img/shots/composer-1200.webp" width="1200" height="763" alt="The composer open over the inbox, replying to a message with the original quoted" loading="lazy">
-          </div>
-        </article>
-        <article class="step" data-shot="7" data-mark="64.87,39.19,19.68,23.57">
-          <div class="card-step">
-            <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 7 2 2 4-4M3 17l2 2 4-4M13 6h8M13 12h8M13 18h8"/></svg></span>
-            <span class="num">08 <b>/ 08</b></span>
-            <h3>Tidy up in one go</h3>
-            <p>Select a handful of messages, or all of them, and archive, star, mark or delete them together. Every change shows at once and is undone if the server says no.</p>
-            <ul class="tags"><li>Archive</li><li>Spam</li><li>Delete</li><li>Star</li></ul>
-            <img class="inline-shot" src="/assets/img/shots/bulk-select-1200.webp" width="1200" height="763" alt="Five messages selected, with Archive, Spam, Delete, Mark as unread and Star buttons" loading="lazy">
-          </div>
-        </article>
-      </div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Apps that feel at home on COSMIC.</h1>
+      <p class="lead">KosmicApps is a small software company with one desktop in mind. We design and build free apps for COSMIC™ that match your theme, tile with your windows and update with your system.</p>
+      <div class="row"><a class="button" href="#install">Install the apps</a><a class="button quiet" href="#mail">See what they do</a></div>
     </div>
-    <div class="viewer" aria-hidden="true">
-      <div class="frame">
-        <img class="first on" src="/assets/img/shots/add-account.webp" width="2337" height="1485" alt="">
-        <img src="/assets/img/shots/inbox-newsletter.webp" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/shots/thread.webp" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/shots/weather.webp" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/shots/attachments.webp" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/shots/starred.webp" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/shots/composer.webp" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/shots/bulk-select.webp" width="2337" height="1485" alt="" loading="lazy">
-        <div class="mark" id="mark"></div>
+    <div class="desk" data-focus="mail" role="group" aria-label="A desktop with three tiled windows">
+      <div class="tile on" data-tile="mail">
+        <img src="/assets/img/mail/inbox-newsletter.webp" srcset="/assets/img/mail/inbox-newsletter-1200.webp 1200w, /assets/img/mail/inbox-newsletter.webp 2337w" sizes="(max-width: 900px) 100vw, 66vw" width="2337" height="1485" alt="KosmicMail with two accounts, an inbox, and a newsletter open in the reader" fetchpriority="high">
+        <button class="hit" type="button" aria-label="Focus the KosmicMail window"></button>
+        <a class="name" href="/mail/"><img src="/assets/img/mail.svg" alt="" width="26" height="26">KosmicMail</a>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="privacy" id="privacy">
-  <div class="privacy-in">
-    <p class="kicker">Privacy</p>
-    <h2 class="quote">Your mail goes from your provider to your computer. <em>That's the whole journey.</em></h2>
-    <div class="route" aria-label="Mail travels directly from your provider to CosmicMail on your computer">
-      <div class="node"><b>Your provider</b><span>Gmail, Outlook or your own server</span></div>
-      <div class="wire"></div>
-      <div class="node"><b>Your computer</b><span>CosmicMail, on your desktop</span></div>
-    </div>
-    <div class="promises">
-      <div><h3>No account with us</h3><p>There's nothing to sign up for. You sign in to your own provider, and that's it.</p></div>
-      <div><h3>No tracking, no ads</h3><p>No analytics and no telemetry. Remote images, which senders use to track opens, are blocked by default.</p></div>
-      <div><h3>Open source</h3><p>GPL-3.0, built in the open. The only other service it can talk to is Gravatar, for sender photos, and only if you turn that on.</p></div>
-    </div>
-  </div>
-</section>
-
-<section class="download" id="download">
-  <div class="download-in">
-    <p class="kicker">Download</p>
-    <h2 class="section-title">Ready when you are.</h2>
-    <p class="sub">CosmicMail 0.3.1 runs on Pop!_OS and Ubuntu 24.04 or newer, Fedora 44 and 45, and most other distributions through the AppImage.</p>
-    <div class="cards">
-      <div class="card">
-        <span class="for">Pop!_OS, Ubuntu, Debian</span>
-        <h3>.deb package</h3>
-        <div class="cmd"><code>sudo apt install ./cosmicmail_0.3.1-1_amd64.deb</code><button class="copy" type="button">Copy</button></div>
-        <a class="button get" href="https://github.com/CosmicMail/CosmicMail/releases/download/0.3.1/cosmicmail_0.3.1-1_amd64.deb">Download .deb</a>
-      </div>
-      <div class="card">
-        <span class="for">Fedora, openSUSE</span>
-        <h3>.rpm package</h3>
-        <div class="cmd"><code>sudo dnf install ./cosmicmail-0.3.1-1.x86_64.rpm</code><button class="copy" type="button">Copy</button></div>
-        <a class="button get" href="https://github.com/CosmicMail/CosmicMail/releases/download/0.3.1/cosmicmail-0.3.1-1.x86_64.rpm">Download .rpm</a>
-      </div>
-      <div class="card alt">
-        <span class="for">Any distribution</span>
-        <h3>AppImage</h3>
-        <div class="cmd"><code>chmod +x CosmicMail-x86_64.AppImage</code><button class="copy" type="button">Copy</button></div>
-        <a class="button get" href="https://github.com/CosmicMail/CosmicMail/releases/download/0.3.1/CosmicMail-x86_64.AppImage">Download AppImage</a>
-      </div>
-    </div>
-    <div class="updates">
-      <div class="updates-text">
-        <span class="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg></span>
-        <div>
-          <h3>Updates come to you.</h3>
-          <p>The .deb and .rpm also add CosmicMail&rsquo;s signed package repository, so every new version arrives with your normal system updates.</p>
+      <div class="stack">
+        <div class="tile" data-tile="workspace">
+          <img src="/assets/img/workspace/chat.webp" srcset="/assets/img/workspace/chat-1050.webp 1050w, /assets/img/workspace/chat.webp 2100w" sizes="(max-width: 900px) 100vw, 66vw" width="2100" height="1350" alt="KosmicWorkspace with a team chat open, and icons for five web apps down the side" fetchpriority="high">
+          <button class="hit" type="button" aria-label="Focus the KosmicWorkspace window"></button>
+          <a class="name" href="/workspace/"><img src="/assets/img/workspace.svg" alt="" width="26" height="26">KosmicWorkspace</a>
+        </div>
+        <div class="tile theme" data-tile="theme">
+          <button class="hit" type="button" aria-label="Focus the appearance window"></button>
+          <h2>Pick your colour</h2>
+          <p>On COSMIC, our apps take your accent colour. Here, the page does.</p>
+          <div class="controls">
+            <div class="swatches" role="group" aria-label="Accent colour">
+              <button type="button" data-set-accent="aqua" aria-label="Aqua" style="--c:#63d0df"></button>
+              <button type="button" data-set-accent="blue" aria-label="Blue" style="--c:#82b5f7"></button>
+              <button type="button" data-set-accent="violet" aria-label="Violet" style="--c:#c4a5f7"></button>
+              <button type="button" data-set-accent="pink" aria-label="Pink" style="--c:#f59db9"></button>
+              <button type="button" data-set-accent="orange" aria-label="Orange" style="--c:#f6ab6b"></button>
+              <button type="button" data-set-accent="green" aria-label="Green" style="--c:#93d29d"></button>
+            </div>
+            <div class="seg" role="group" aria-label="Light or dark">
+              <button type="button" data-set-mode="dark">Dark</button><button type="button" data-set-mode="light">Light</button>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="updates-cmds">
-        <div class="cmd"><code>sudo apt update &amp;&amp; sudo apt full-upgrade</code><button class="copy" type="button">Copy</button></div>
-        <div class="cmd"><code>sudo dnf upgrade</code><button class="copy" type="button">Copy</button></div>
-      </div>
-      <details class="repo-first">
-        <summary>Rather add the repository first?</summary>
-        <p>Pop!_OS, Ubuntu and Debian:</p>
-        <div class="cmd"><code>sudo curl -fsSLo /etc/apt/sources.list.d/cosmicmail.sources https://packages.cosmicmail.app/cosmicmail.sources &amp;&amp; sudo apt update &amp;&amp; sudo apt install cosmicmail</code><button class="copy" type="button">Copy</button></div>
-        <p>Fedora:</p>
-        <div class="cmd"><code>sudo dnf config-manager addrepo --from-repofile=https://packages.cosmicmail.app/cosmicmail.repo &amp;&amp; sudo dnf install cosmicmail</code><button class="copy" type="button">Copy</button></div>
-        <p>openSUSE, where the .rpm doesn&rsquo;t add the repository itself:</p>
-        <div class="cmd"><code>sudo zypper addrepo https://packages.cosmicmail.app/cosmicmail.repo &amp;&amp; sudo zypper install cosmicmail</code><button class="copy" type="button">Copy</button></div>
-        <p>Packages are signed with <a href="https://packages.cosmicmail.app/cosmicmail.asc">this key</a>, fingerprint <code class="fpr">1BFD A262 1E66 268C C40B 5897 99E9 2300 A7CC 54AC</code>.</p>
-      </details>
     </div>
-    <p class="fine">Arm64 packages, checksums and older versions are on the <a href="https://github.com/CosmicMail/CosmicMail/releases">releases page</a>. Or <a href="https://github.com/CosmicMail/CosmicMail#build-from-source">build it from source</a>.</p>
+    <p class="hint">Click a window to give it the room, or move between them with <kbd>←</kbd> <kbd>→</kbd></p>
   </div>
 </section>
 
-</main>
+<section class="app wrap" id="mail">
+  <div class="app-head">
+    <div>
+      <p class="app-id"><img src="/assets/img/mail.svg" alt="" width="60" height="60">KosmicMail</p>
+      <h2>Email that looks like it came with your desktop.</h2>
+    </div>
+    <div>
+      <p class="lead">Gmail, Outlook and any IMAP account, together in one fast, native app. It talks straight to your mail provider and keeps your mail on your computer.</p>
+      <div class="row"><a class="button quiet" href="/mail/">Tour KosmicMail</a></div>
+    </div>
+  </div>
+  <div class="shot"><img src="/assets/img/mail/thread.webp" srcset="/assets/img/mail/thread-1200.webp 1200w, /assets/img/mail/thread.webp 2337w" sizes="(max-width: 1440px) 94vw, 1330px" width="2337" height="1485" alt="KosmicMail showing a conversation about Saturday lunch, in the colours of the desktop" loading="lazy"></div>
+  <div class="facts">
+    <div><h3>All your accounts</h3><p>Sign in to Google or Microsoft in your browser, or add your own server. Each account keeps its own folders.</p></div>
+    <div><h3>Newsletters done properly</h3><p>A real browser engine draws HTML mail and adapts it to dark mode. Remote images stay off until you allow them.</p></div>
+    <div><h3>There when you need it</h3><p>Close the window and it carries on checking for mail from the tray.</p></div>
+  </div>
+</section>
 
+<section class="app wrap" id="workspace" data-swap-root>
+  <div class="app-head">
+    <div>
+      <p class="app-id"><img src="/assets/img/workspace.svg" alt="" width="60" height="60">KosmicWorkspace</p>
+      <h2>The web apps you live in, in one window.</h2>
+    </div>
+    <div>
+      <p class="lead">Slack, Gmail, Calendar, Meet, WhatsApp and Jira, side by side and signed in. No more hunting for the right browser tab.</p>
+      <div class="row"><a class="button quiet" href="/workspace/">Explore KosmicWorkspace</a></div>
+    </div>
+  </div>
+  <div class="follow">
+    <div class="links" data-swap>
+      <p>Links open where they belong. Someone sends you one of these. Where does it go?</p>
+      <button type="button" data-show="board" aria-pressed="true"><code>northlight.atlassian.net/browse/NL-214</code><span>To Jira, in the same window</span></button>
+      <button type="button" data-show="call" aria-pressed="false"><code>meet.google.com/trail-review</code><span>To Meet, ready to join</span></button>
+      <button type="button" data-show="chat" aria-pressed="false"><code>northlight.slack.com/archives/trail-app</code><span>To Slack, beside everything else</span></button>
+      <button type="button" data-show="away" aria-pressed="false"><code>walkhighlands.example/routes</code><span>To your usual browser</span></button>
+    </div>
+    <div class="shot swap">
+      <div class="on" data-item="board"><img src="/assets/img/workspace/board.webp" srcset="/assets/img/workspace/board-1050.webp 1050w, /assets/img/workspace/board.webp 2100w" sizes="(max-width: 900px) 94vw, 66vw" width="2100" height="1350" alt="A project board open in KosmicWorkspace" loading="lazy"></div>
+      <div data-item="call"><img src="/assets/img/workspace/call.webp" srcset="/assets/img/workspace/call-1050.webp 1050w, /assets/img/workspace/call.webp 2100w" sizes="(max-width: 900px) 94vw, 66vw" width="2100" height="1350" alt="A video call with four people. The status bar shows that Meet is using the camera and microphone" loading="lazy"></div>
+      <div data-item="chat"><img src="/assets/img/workspace/chat.webp" srcset="/assets/img/workspace/chat-1050.webp 1050w, /assets/img/workspace/chat.webp 2100w" sizes="(max-width: 900px) 94vw, 66vw" width="2100" height="1350" alt="A team chat open in KosmicWorkspace" loading="lazy"></div>
+      <div class="away" data-item="away"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><b>Opens in your browser</b><span>Links that don't belong to one of your apps stay out of the way.</span></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div><h3>Work and home, apart</h3><p>Each profile has its own apps and its own sign-ins. Switch between them from the status bar.</p></div>
+    <div><h3>You know when you're live</h3><p>The status bar shows which app is using your camera, microphone or screen.</p></div>
+    <div><h3>Calls that work</h3><p>Video calls and screen sharing go through COSMIC's own screen picker.</p></div>
+  </div>
+</section>
+
+<section class="how wrap" id="how">
+  <h2>We'd rather make a few apps, and make them well.</h2>
+  <ul class="creed">
+    <li><h3>Built with COSMIC's own toolkit</h3><p>Every app is written in Rust with libcosmic, the same toolkit COSMIC's own apps use. That's why the buttons, the colours and the tiling feel right.</p></li>
+    <li><h3>Your things stay yours</h3><p>We run no servers for our apps, and there's no account to make with us. No analytics, no adverts. Your mail and sign-ins stay on your computer.</p></li>
+    <li><h3>Free, and open to read</h3><p>All of it is free software under the GPL. Read the code, change it, or tell us what's wrong with it on GitHub.</p></li>
+    <li><h3>Updated with everything else</h3><p>Our signed packages come through apt, dnf or zypper, so new versions arrive with your normal system updates.</p></li>
+  </ul>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap install-in">
+    <div>
+      <h2>Make yourself at home.</h2>
+      <p class="lead">Choose your apps and your system, then paste the commands into a terminal. After that, updates look after themselves.</p>
+    </div>
+    <form class="builder" onsubmit="return false">
+      <fieldset>
+        <legend>Apps</legend>
+        <div class="picks">
+          <label class="pick"><img src="/assets/img/mail.svg" alt="" width="42" height="42">KosmicMail<input type="checkbox" value="kosmicmail" checked></label>
+          <label class="pick"><img src="/assets/img/workspace.svg" alt="" width="42" height="42">KosmicWorkspace<input type="checkbox" value="kosmic-workspace" checked></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Your system</legend>
+        <div class="seg wide">
+          <button type="button" data-system="apt" aria-pressed="true">Pop!_OS, Ubuntu, Debian</button><button type="button" data-system="dnf" aria-pressed="false">Fedora</button><button type="button" data-system="zypper" aria-pressed="false">openSUSE</button>
+        </div>
+      </fieldset>
+      <div class="term">
+        <div class="term-top"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre aria-live="polite">sudo curl -fsSLo /etc/apt/sources.list.d/kosmicapps.sources https://packages.kosmicapps.com/kosmicapps.sources
+sudo apt update
+sudo apt install kosmicmail kosmic-workspace</pre>
+      </div>
+      <div>
+        <p class="fine note">For Pop!_OS and Ubuntu 24.04 or newer, and Debian 13 or newer.</p>
+        <p class="fine">Rather download a file? Get <a href="https://github.com/KosmicApps/KosmicMail/releases/latest">KosmicMail</a>, which also comes as an AppImage and for Arm, or <a href="https://github.com/KosmicApps/KosmicWorkspace/releases/latest">KosmicWorkspace</a>, for x86_64 PCs.</p>
+        <p class="fine">Packages are signed with <a href="https://packages.kosmicapps.com/kosmicapps.asc">our key</a>: <code>EF99 9463 904C E983 5979 A1B7 9128 CFF7 7CD6 A9E2</code></p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
 <footer>
-  <div class="foot-in">
-    <span>Free software under the <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL-3.0</a>, based on <a href="https://github.com/cosmic-ext-orbit/cosmic-ext-mail">cosmic-ext-mail</a> by Eduardo Flores. COSMIC is a trademark of System76; CosmicMail is not affiliated with System76.</span>
-    <nav aria-label="Footer"><a href="/privacy/">Privacy policy</a><a href="https://github.com/CosmicMail/CosmicMail">GitHub</a><a href="https://github.com/CosmicMail/CosmicMail/issues">Report a bug</a></nav>
+  <div class="wrap foot">
+    <div>
+      <p>KosmicApps makes free software for the COSMIC™ desktop. COSMIC is a trademark of System76. KosmicApps is independent, and isn't affiliated with or endorsed by System76.</p>
+      <p>Slack, Gmail, Google Calendar, Google Meet, WhatsApp, Jira and Outlook are trademarks of their owners.</p>
+    </div>
+    <div><b>Apps</b><ul><li><a href="/mail/">KosmicMail</a></li><li><a href="/workspace/">KosmicWorkspace</a></li><li><a href="/#install">Install</a></li></ul></div>
+    <div><b>Source</b><ul><li><a href="https://github.com/KosmicApps/KosmicMail">KosmicMail</a></li><li><a href="https://github.com/KosmicApps/KosmicWorkspace">KosmicWorkspace</a></li><li><a href="https://github.com/KosmicApps/packages">Packages</a></li></ul></div>
+    <div><b>Help</b><ul><li><a href="mailto:hello@kosmicapps.com">Email us</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
   </div>
 </footer>
-
 </body>
 </html>

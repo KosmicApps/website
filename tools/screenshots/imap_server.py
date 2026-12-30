@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""A small IMAP server holding invented mail, for taking screenshots of CosmicMail.
+"""A small IMAP server holding invented mail, for taking screenshots of KosmicMail.
 
 It keeps everything in memory, listens on this machine only, and speaks just enough
-IMAP4rev1 (with MOVE, UIDPLUS and SPECIAL-USE) for CosmicMail to sync, read, star,
+IMAP4rev1 (with MOVE, UIDPLUS and SPECIAL-USE) for KosmicMail to sync, read, star,
 move and delete. Nothing is written to disk: restart it to get the original mail back.
 
     python3 -I imap_server.py --cert work/localhost.pem --key work/localhost-key.pem

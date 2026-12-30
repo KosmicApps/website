@@ -1,6 +1,6 @@
 # Screenshots
 
-Every picture of the app on this site is a real screenshot of CosmicMail. None of them may show
+Every picture of the app on this site is a real screenshot of KosmicMail. None of them may show
 anyone's real mail, so the app is run against a small local IMAP server full of invented mail for
 an invented person, Robin Ellis. Every address uses the reserved `.example` domain.
 
@@ -14,9 +14,9 @@ an invented person, Robin Ellis. Every address uses the reserved `.example` doma
 
 ## Taking the shots
 
-1. Quit CosmicMail if it's running: the app is single-instance, and a running copy would take over.
+1. Quit KosmicMail if it's running: the app is single-instance, and a running copy would take over.
 2. `./screenshots.sh server`, and leave it running.
-3. In another terminal, `./screenshots.sh app ~/path/to/CosmicMail`. This builds and runs the app.
+3. In another terminal, `./screenshots.sh app ~/path/to/KosmicMail`. This builds and runs the app.
 4. The first time, add both accounts as **Custom IMAP/SMTP** accounts: the email address as the
    username, password `screenshots`, IMAP server `localhost` port 1993, SMTP server `localhost`
    port 1587. They are kept in `work/profile` for next time. There is no SMTP server, so
@@ -27,7 +27,7 @@ an invented person, Robin Ellis. Every address uses the reserved `.example` doma
    highlights line up.
 6. `python3 -I crop_window.py shot.png cropped.png` for each one. It finds the window's teal
    focus border.
-7. Save each as WebP into `assets/img/shots/`, at full size and 1200 pixels wide. With Pillow:
+7. Save each as WebP into `assets/img/mail/`, at full size and 1200 pixels wide. With Pillow:
    `image.save("name.webp", quality=88, method=6)`.
 
 If a new shot moves things in the window, update that step's `data-mark` in `index.html`: the

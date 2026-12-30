@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="front" x1="0" y1="180" x2="0" y2="770" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b3caea"/>
+      <stop offset="0.5" stop-color="#8fb2de"/>
+      <stop offset="1" stop-color="#76a0d6"/>
+    </linearGradient>
+    <linearGradient id="back" x1="0" y1="30" x2="0" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6a8fd0"/>
+      <stop offset="1" stop-color="#4b75c4"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="245" x2="0" y2="705" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f6fbfe"/>
+      <stop offset="1" stop-color="#eef7fc"/>
+    </linearGradient>
+    <linearGradient id="planet" x1="0" y1="350" x2="0" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6a8fd0"/>
+      <stop offset="1" stop-color="#3f68b8"/>
+    </linearGradient>
+  </defs>
+  <!-- The window behind. -->
+  <rect x="140" y="30" width="655" height="570" rx="72" fill="url(#back)"/>
+  <!-- The window in front, with its apps down the side. -->
+  <rect x="5" y="180" width="690" height="590" rx="72" fill="url(#front)"/>
+  <circle cx="96" cy="302" r="40" fill="#fff"/>
+  <circle cx="96" cy="418" r="40" fill="#4b75c4"/>
+  <circle cx="96" cy="534" r="40" fill="#4b75c4"/>
+  <!-- The page. -->
+  <rect x="185" y="245" width="445" height="460" rx="44" fill="url(#paper)"/>
+  <!-- A ringed planet: the back of the ring, the planet, then the front of the ring. -->
+  <g transform="rotate(-24 407 475)" fill="none" stroke-width="30" stroke-linecap="round">
+    <path d="M220 475 A187 62 0 0 1 594 475" stroke="#b9d3ef"/>
+    <circle cx="407" cy="475" r="118" fill="url(#planet)" stroke="none"/>
+    <path d="M220 475 A187 62 0 0 0 594 475" stroke="#f6fbfe" stroke-width="58"/>
+    <path d="M220 475 A187 62 0 0 0 594 475" stroke="#8dbfe3"/>
+  </g>
+</svg>

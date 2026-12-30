@@ -1,0 +1,144 @@
+title: KosmicApps: apps for the COSMIC desktop
+description: Free, open source apps designed and built for the COSMIC desktop. KosmicMail for your email, and KosmicWorkspace for the web apps you work in.
+path: /
+
+<section class="hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Apps that feel at home on COSMIC.</h1>
+      <p class="lead">KosmicApps is a small software company with one desktop in mind. We design and build free apps for COSMIC™ that match your theme, tile with your windows and update with your system.</p>
+      <div class="row"><a class="button" href="#install">Install the apps</a><a class="button quiet" href="#mail">See what they do</a></div>
+    </div>
+    <div class="desk" data-focus="mail" role="group" aria-label="A desktop with three tiled windows">
+      <div class="tile on" data-tile="mail">
+        {{shot mail/inbox-newsletter | KosmicMail with two accounts, an inbox, and a newsletter open in the reader | (max-width: 900px) 100vw, 66vw | eager}}
+        <button class="hit" type="button" aria-label="Focus the KosmicMail window"></button>
+        <a class="name" href="/mail/"><img src="/assets/img/mail.svg" alt="" width="26" height="26">KosmicMail</a>
+      </div>
+      <div class="stack">
+        <div class="tile" data-tile="workspace">
+          {{shot workspace/chat | KosmicWorkspace with a team chat open, and icons for five web apps down the side | (max-width: 900px) 100vw, 66vw | eager}}
+          <button class="hit" type="button" aria-label="Focus the KosmicWorkspace window"></button>
+          <a class="name" href="/workspace/"><img src="/assets/img/workspace.svg" alt="" width="26" height="26">KosmicWorkspace</a>
+        </div>
+        <div class="tile theme" data-tile="theme">
+          <button class="hit" type="button" aria-label="Focus the appearance window"></button>
+          <h2>Pick your colour</h2>
+          <p>On COSMIC, our apps take your accent colour. Here, the page does.</p>
+          <div class="controls">
+            <div class="swatches" role="group" aria-label="Accent colour">
+              <button type="button" data-set-accent="aqua" aria-label="Aqua" style="--c:#63d0df"></button>
+              <button type="button" data-set-accent="blue" aria-label="Blue" style="--c:#82b5f7"></button>
+              <button type="button" data-set-accent="violet" aria-label="Violet" style="--c:#c4a5f7"></button>
+              <button type="button" data-set-accent="pink" aria-label="Pink" style="--c:#f59db9"></button>
+              <button type="button" data-set-accent="orange" aria-label="Orange" style="--c:#f6ab6b"></button>
+              <button type="button" data-set-accent="green" aria-label="Green" style="--c:#93d29d"></button>
+            </div>
+            <div class="seg" role="group" aria-label="Light or dark">
+              <button type="button" data-set-mode="dark">Dark</button><button type="button" data-set-mode="light">Light</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Click a window to give it the room, or move between them with <kbd>←</kbd> <kbd>→</kbd></p>
+  </div>
+</section>
+
+<section class="app wrap" id="mail">
+  <div class="app-head">
+    <div>
+      <p class="app-id"><img src="/assets/img/mail.svg" alt="" width="60" height="60">KosmicMail</p>
+      <h2>Email that looks like it came with your desktop.</h2>
+    </div>
+    <div>
+      <p class="lead">Gmail, Outlook and any IMAP account, together in one fast, native app. It talks straight to your mail provider and keeps your mail on your computer.</p>
+      <div class="row"><a class="button quiet" href="/mail/">Tour KosmicMail</a></div>
+    </div>
+  </div>
+  <div class="shot">{{shot mail/thread | KosmicMail showing a conversation about Saturday lunch, in the colours of the desktop | (max-width: 1440px) 94vw, 1330px}}</div>
+  <div class="facts">
+    <div><h3>All your accounts</h3><p>Sign in to Google or Microsoft in your browser, or add your own server. Each account keeps its own folders.</p></div>
+    <div><h3>Newsletters done properly</h3><p>A real browser engine draws HTML mail and adapts it to dark mode. Remote images stay off until you allow them.</p></div>
+    <div><h3>There when you need it</h3><p>Close the window and it carries on checking for mail from the tray.</p></div>
+  </div>
+</section>
+
+<section class="app wrap" id="workspace" data-swap-root>
+  <div class="app-head">
+    <div>
+      <p class="app-id"><img src="/assets/img/workspace.svg" alt="" width="60" height="60">KosmicWorkspace</p>
+      <h2>The web apps you live in, in one window.</h2>
+    </div>
+    <div>
+      <p class="lead">Slack, Gmail, Calendar, Meet, WhatsApp and Jira, side by side and signed in. No more hunting for the right browser tab.</p>
+      <div class="row"><a class="button quiet" href="/workspace/">Explore KosmicWorkspace</a></div>
+    </div>
+  </div>
+  <div class="follow">
+    <div class="links" data-swap>
+      <p>Links open where they belong. Someone sends you one of these. Where does it go?</p>
+      <button type="button" data-show="board" aria-pressed="true"><code>northlight.atlassian.net/browse/NL-214</code><span>To Jira, in the same window</span></button>
+      <button type="button" data-show="call" aria-pressed="false"><code>meet.google.com/trail-review</code><span>To Meet, ready to join</span></button>
+      <button type="button" data-show="chat" aria-pressed="false"><code>northlight.slack.com/archives/trail-app</code><span>To Slack, beside everything else</span></button>
+      <button type="button" data-show="away" aria-pressed="false"><code>walkhighlands.example/routes</code><span>To your usual browser</span></button>
+    </div>
+    <div class="shot swap">
+      <div class="on" data-item="board">{{shot workspace/board | A project board open in KosmicWorkspace | (max-width: 900px) 94vw, 66vw}}</div>
+      <div data-item="call">{{shot workspace/call | A video call with four people. The status bar shows that Meet is using the camera and microphone | (max-width: 900px) 94vw, 66vw}}</div>
+      <div data-item="chat">{{shot workspace/chat | A team chat open in KosmicWorkspace | (max-width: 900px) 94vw, 66vw}}</div>
+      <div class="away" data-item="away"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><b>Opens in your browser</b><span>Links that don't belong to one of your apps stay out of the way.</span></div>
+    </div>
+  </div>
+  <div class="facts">
+    <div><h3>Work and home, apart</h3><p>Each profile has its own apps and its own sign-ins. Switch between them from the status bar.</p></div>
+    <div><h3>You know when you're live</h3><p>The status bar shows which app is using your camera, microphone or screen.</p></div>
+    <div><h3>Calls that work</h3><p>Video calls and screen sharing go through COSMIC's own screen picker.</p></div>
+  </div>
+</section>
+
+<section class="how wrap" id="how">
+  <h2>We'd rather make a few apps, and make them well.</h2>
+  <ul class="creed">
+    <li><h3>Built with COSMIC's own toolkit</h3><p>Every app is written in Rust with libcosmic, the same toolkit COSMIC's own apps use. That's why the buttons, the colours and the tiling feel right.</p></li>
+    <li><h3>Your things stay yours</h3><p>We run no servers for our apps, and there's no account to make with us. No analytics, no adverts. Your mail and sign-ins stay on your computer.</p></li>
+    <li><h3>Free, and open to read</h3><p>All of it is free software under the GPL. Read the code, change it, or tell us what's wrong with it on GitHub.</p></li>
+    <li><h3>Updated with everything else</h3><p>Our signed packages come through apt, dnf or zypper, so new versions arrive with your normal system updates.</p></li>
+  </ul>
+</section>
+
+<section class="install" id="install">
+  <div class="wrap install-in">
+    <div>
+      <h2>Make yourself at home.</h2>
+      <p class="lead">Choose your apps and your system, then paste the commands into a terminal. After that, updates look after themselves.</p>
+    </div>
+    <form class="builder" onsubmit="return false">
+      <fieldset>
+        <legend>Apps</legend>
+        <div class="picks">
+          <label class="pick"><img src="/assets/img/mail.svg" alt="" width="42" height="42">KosmicMail<input type="checkbox" value="kosmicmail" checked></label>
+          <label class="pick"><img src="/assets/img/workspace.svg" alt="" width="42" height="42">KosmicWorkspace<input type="checkbox" value="kosmic-workspace" checked></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Your system</legend>
+        <div class="seg wide">
+          <button type="button" data-system="apt" aria-pressed="true">Pop!_OS, Ubuntu, Debian</button><button type="button" data-system="dnf" aria-pressed="false">Fedora</button><button type="button" data-system="zypper" aria-pressed="false">openSUSE</button>
+        </div>
+      </fieldset>
+      <div class="term">
+        <div class="term-top"><span>Terminal</span><button class="copy" type="button">Copy</button></div>
+        <pre aria-live="polite">sudo curl -fsSLo /etc/apt/sources.list.d/kosmicapps.sources https://packages.kosmicapps.com/kosmicapps.sources
+sudo apt update
+sudo apt install kosmicmail kosmic-workspace</pre>
+      </div>
+      <div>
+        <p class="fine note">For Pop!_OS and Ubuntu 24.04 or newer, and Debian 13 or newer.</p>
+        <p class="fine">Rather download a file? Get <a href="https://github.com/KosmicApps/KosmicMail/releases/latest">KosmicMail</a>, which also comes as an AppImage and for Arm, or <a href="https://github.com/KosmicApps/KosmicWorkspace/releases/latest">KosmicWorkspace</a>, for x86_64 PCs.</p>
+        <p class="fine">Packages are signed with <a href="https://packages.kosmicapps.com/kosmicapps.asc">our key</a>: <code>EF99 9463 904C E983 5979 A1B7 9128 CFF7 7CD6 A9E2</code></p>
+      </div>
+    </form>
+  </div>
+</section>

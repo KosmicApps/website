@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-accent="aqua">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KosmicWorkspace: your web apps in one COSMIC window</title>
+  <meta name="description" content="Keep Slack, Gmail, Calendar, Meet, WhatsApp and Jira side by side in one window for the COSMIC desktop, with separate profiles for work and home. Free and open source.">
+  <link rel="canonical" href="https://kosmicapps.com/workspace/">
+  <meta property="og:url" content="https://kosmicapps.com/workspace/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="KosmicApps">
+  <meta property="og:title" content="KosmicWorkspace: your web apps in one COSMIC window">
+  <meta property="og:description" content="Keep Slack, Gmail, Calendar, Meet, WhatsApp and Jira side by side in one window for the COSMIC desktop, with separate profiles for work and home. Free and open source.">
+  <meta property="og:image" content="https://kosmicapps.com/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="KosmicApps: apps that feel at home on COSMIC">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/SchibstedGrotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="panel">
+  <div class="wrap panel-in">
+    <a class="brand" href="/"><img src="/assets/img/logo.svg" alt="" width="30" height="30">KosmicApps</a>
+    <nav aria-label="Main">
+      <a href="/mail/">Mail</a>
+      <a href="/workspace/" aria-current="page">Workspace</a>
+      <a href="/#how">How we build</a>
+      <a href="https://github.com/KosmicApps">GitHub</a>
+    </nav>
+    <span class="clock" aria-hidden="true"></span>
+    <a class="get" href="/#install">Install</a>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="app-id"><img src="/assets/img/workspace.svg" alt="" width="60" height="60">KosmicWorkspace</p>
+    <h1>Everything you work in, in one place.</h1>
+    <p class="lead">Your web apps side by side in a single COSMIC window. Click an icon or press Ctrl and a number to switch, and everything is where you left it.</p>
+    <div class="row"><a class="button" href="/#install">Install KosmicWorkspace</a><a class="button quiet" href="https://github.com/KosmicApps/KosmicWorkspace">View the source</a></div>
+    <div class="shot"><img src="/assets/img/workspace/chat.webp" srcset="/assets/img/workspace/chat-1050.webp 1050w, /assets/img/workspace/chat.webp 2100w" sizes="(max-width: 1440px) 94vw, 1330px" width="2100" height="1350" alt="KosmicWorkspace with a team chat open, and icons for five web apps down the side" fetchpriority="high"></div>
+    <p class="hint">Our screenshots show the real app, with made-up people and pages.</p>
+  </div>
+</section>
+
+<section class="pair wrap" data-swap-root>
+  <div data-swap>
+    <h2>Work ends. The window doesn't have to.</h2>
+    <p>Make a profile for each part of your life. Every profile has its own apps and its own sign-ins, so your work account never turns up in your weekend.</p>
+    <p>Try it:</p>
+    <div class="seg"><button type="button" data-show="work" aria-pressed="true">Work</button><button type="button" data-show="home" aria-pressed="false">Home</button></div>
+  </div>
+  <div class="shot swap">
+    <div class="on" data-item="work"><img src="/assets/img/workspace/calendar.webp" srcset="/assets/img/workspace/calendar-1050.webp 1050w, /assets/img/workspace/calendar.webp 2100w" sizes="(max-width: 900px) 94vw, 62vw" width="2100" height="1350" alt="The Work profile, with a week&#x27;s calendar open" loading="lazy"></div>
+    <div data-item="home"><img src="/assets/img/workspace/home.webp" srcset="/assets/img/workspace/home-1050.webp 1050w, /assets/img/workspace/home.webp 2100w" sizes="(max-width: 900px) 94vw, 62vw" width="2100" height="1350" alt="The Home profile, with a personal inbox open and different apps down the side" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="pair flip wrap">
+  <div>
+    <h2>Links know where to go.</h2>
+    <p>Click a ticket in a Slack message and it opens in Jira, right here. A Meet link opens in Meet. Anything else goes to your browser.</p>
+    <p>If you're on a call in the app a link belongs to, the link opens in your browser instead, so it can't cut you off.</p>
+  </div>
+  <div class="shot"><img src="/assets/img/workspace/board.webp" srcset="/assets/img/workspace/board-1050.webp 1050w, /assets/img/workspace/board.webp 2100w" sizes="(max-width: 900px) 94vw, 62vw" width="2100" height="1350" alt="A project board open in KosmicWorkspace" loading="lazy"></div>
+</section>
+
+<section class="pair wrap">
+  <div>
+    <h2>Know when you're live.</h2>
+    <p>The status bar shows which app is using your camera, microphone or screen, even when you're looking at a different one.</p>
+    <p>Only the services you choose can ask for your camera and microphone, and screen sharing uses COSMIC's own picker.</p>
+  </div>
+  <div class="shot"><img src="/assets/img/workspace/call.webp" srcset="/assets/img/workspace/call-1050.webp 1050w, /assets/img/workspace/call.webp 2100w" sizes="(max-width: 900px) 94vw, 62vw" width="2100" height="1350" alt="A video call with four people. The status bar at the bottom shows Meet using the camera and microphone" loading="lazy"></div>
+</section>
+
+<section class="pair flip wrap">
+  <div>
+    <h2>Set it up your way.</h2>
+    <p>Add the services you use and leave out the rest. Turn notifications off for the noisy ones. Have it open when you log in.</p>
+    <ul class="services"><li>Slack</li><li>Gmail</li><li>Calendar</li><li>Meet</li><li>WhatsApp</li><li>Jira</li></ul>
+  </div>
+  <div class="shot"><img src="/assets/img/workspace/settings.webp" srcset="/assets/img/workspace/settings-1050.webp 1050w, /assets/img/workspace/settings.webp 2100w" sizes="(max-width: 900px) 94vw, 62vw" width="2100" height="1350" alt="The settings page, with general options, profiles and services" loading="lazy"></div>
+</section>
+
+<section class="how wrap">
+  <h2>It's early, and it's moving quickly.</h2>
+  <ul class="creed">
+    <li><h3>What's next</h3><p>Unread counts, downloads and a right-click menu aren't there yet. They're next on the list.</p></li>
+    <li><h3>A real browser inside</h3><p>Pages are shown by Chromium's engine, in its sandbox. That makes it a download of about 130 MB, and it's why we keep it up to date.</p></li>
+    <li><h3>What you'll need</h3><p>A 64-bit PC (x86_64) with Pop!_OS or Ubuntu 24.04 or newer, Debian 13 or newer, or Fedora 44 or 45.</p></li>
+  </ul>
+</section>
+
+<section class="closing wrap">
+  <h2>Close some tabs.</h2>
+  <div class="row"><a class="button" href="/#install">Install KosmicWorkspace</a><a class="button quiet" href="/mail/">Meet KosmicMail</a></div>
+</section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <div>
+      <p>KosmicApps makes free software for the COSMIC™ desktop. COSMIC is a trademark of System76. KosmicApps is independent, and isn't affiliated with or endorsed by System76.</p>
+      <p>Slack, Gmail, Google Calendar, Google Meet, WhatsApp, Jira and Outlook are trademarks of their owners.</p>
+    </div>
+    <div><b>Apps</b><ul><li><a href="/mail/">KosmicMail</a></li><li><a href="/workspace/">KosmicWorkspace</a></li><li><a href="/#install">Install</a></li></ul></div>
+    <div><b>Source</b><ul><li><a href="https://github.com/KosmicApps/KosmicMail">KosmicMail</a></li><li><a href="https://github.com/KosmicApps/KosmicWorkspace">KosmicWorkspace</a></li><li><a href="https://github.com/KosmicApps/packages">Packages</a></li></ul></div>
+    <div><b>Help</b><ul><li><a href="mailto:hello@kosmicapps.com">Email us</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
+  </div>
+</footer>
+</body>
+</html>
