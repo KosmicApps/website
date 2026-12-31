@@ -10,6 +10,12 @@ What changed on kosmicapps.com, newest first. Add an entry with every change tha
   one it replaces. Keep the old one if the new one doesn't look at least as good.
 
 ## 2026-12-31
+- **KosmicMail 0.5.0:** every KosmicMail picture is retaken with its new look, along with the home page's
+  picture and the social preview. The tour gains rules, and its text matches the new conversations, composer and
+  undo.
+- **Corrected KosmicMail's memory figure** from 116 to 162 MB. The app hasn't grown: 0.4.0 measures about 158 MB
+  the same way. The old figure was too low because another copy was running, and proportional set size
+  splits shared files between copies. **Close every other copy before measuring.**
 - **KosmicWorkspace 0.2.1:** its page now covers sleeping apps, under "Let them sleep" and "Moving fast".
 - Added `AGENTS.md`, `CLAUDE.md` and this file, so that everyone updating the site works the same way.
 - **Search:** new pages comparing KosmicWorkspace with Ferdium, Rambox, Franz and Station, and KosmicMail with

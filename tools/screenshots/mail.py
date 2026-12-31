@@ -180,7 +180,7 @@ def home(b):
     me = [ME_HOME]
     lunch = [b.add("INBOX", MAYA, me, "Saturday lunch", "Hi Robin,\n\nAre you still up for lunch at ours on Saturday? Dad says he's making the soup, so maybe bring something sweet as a backup.\n\nAround one?\n\nMaya", ago=30, flags=[SEEN, ANSWERED])]
     lunch.append(b.add("Sent", ME_HOME, [MAYA], "Re: Saturday lunch", "One is perfect. I'll bring the good bread and a lemon tart.\n\nRobin", ago=28, flags=[SEEN], reply_to=lunch))
-    b.add("INBOX", MAYA, me, "Re: Saturday lunch", "Perfect. Kids have already asked if you're bringing the tart.\n\nPark on the road, the drive is full of bikes.\n\nMaya", ago=1.2, reply_to=lunch)
+    b.add("INBOX", MAYA, me, "Re: Saturday lunch", "Perfect. The kids have already asked if you're bringing the tart.\n\nPark on the road, because the drive is full of bikes. If it's dry we'll walk down to the harbour after lunch, so bring proper shoes.\n\nSee you at one!\n\nMaya", ago=1.2, reply_to=lunch)
 
     b.add("INBOX", SAM, me, "Photos from the ridge walk", "Here are the best ones from Sunday. The light on the second summit was ridiculous.\n\nSame time next month?\n\nSam",
           ago=5, attachments=[
@@ -188,13 +188,13 @@ def home(b):
               ("ridge-02.png", "image/png", png(320, 200, (180, 210, 235), (70, 110, 90))),
               ("summit.png", "image/png", png(320, 200, (250, 200, 140), (110, 60, 80))),
           ])
-    b.add("INBOX", HEARTHSIDE, me, "Twelve books for the darkest weeks of the year", "Twelve books for the darkest weeks of the year. Read it at https://hearthside.example/winter", ago=8, html=BOOKS_HTML)
-    b.add("INBOX", RAIL, me, "Your tickets: Bristol to Edinburgh, 8 January", "Booking reference K7Q-4MRT. Fri 8 Jan, 09:04 Bristol Temple Meads to 14:37 Edinburgh Waverley. Coach C, seats 41 and 42.",
+    b.add("INBOX", HEARTHSIDE, me, "Twelve books for the darkest weeks", "Long evenings call for long novels. Our booksellers each picked a favourite for you. Read it at https://hearthside.example/winter", ago=8, html=BOOKS_HTML)
+    b.add("INBOX", RAIL, me, "Your tickets: Bristol to Edinburgh", "Booking reference K7Q-4MRT. Fri 8 Jan, 09:04 Bristol Temple Meads to 14:37 Edinburgh Waverley. Coach C, seats 41 and 42.",
           ago=20, flags=[SEEN, STAR], html=TICKET_HTML, attachments=[("e-tickets.pdf", "application/pdf", pdf("Coastline Rail e-tickets K7Q-4MRT"))])
     book = [b.add("INBOX", PRIYA, me + [TOM], "Book club: January pick", "Hello both,\n\nShortlist for January: the lighthouse one, the Norwegian ghost story, or the very long family saga Tom keeps mentioning.\n\nVotes by Friday please!\n\nPriya", ago=46, flags=[SEEN])]
     book.append(b.add("INBOX", TOM, [PRIYA, ME_HOME], "Re: Book club: January pick", "Saga. It's 800 pages but you won't notice. Trust me.\n\nTom", ago=40, flags=[SEEN], reply_to=book))
     b.add("INBOX", FORECAST, me, "Weekend: crisp, clear and cold", "Frost on the tops by Sunday morning. Good visibility until Monday.", ago=50, flags=[SEEN], html=FORECAST_HTML)
-    b.add("INBOX", SURGERY, me, "Reminder: check-up on 6 January at 10:20", "Hello Robin,\n\nThis is a reminder of your check-up at Elm Street Dental on Wednesday 6 January at 10:20.\n\nIf you need to change it, just reply to this email.\n\nElm Street Dental", ago=74, flags=[SEEN])
+    b.add("INBOX", SURGERY, me, "Your check-up on 6 January", "This is a reminder of your check-up at Elm Street Dental on Wednesday 6 January at 10:20.\n\nIf you need to change it, just reply to this email.\n\nElm Street Dental", ago=74, flags=[SEEN])
     b.add("INBOX", ALLOTMENT, me, "Seed swap and AGM, 17 January", "Dear plot holders,\n\nThe seed swap is back in the village hall on 17 January, followed by the AGM. Bring spare seed in labelled envelopes, and a mug.\n\nThe committee", ago=96, flags=[SEEN])
     b.add("INBOX", ENERGY, me, "Your December statement is ready", "Your statement for December is ready to view in your account. Nothing to pay: you're £18.40 in credit.", ago=120, flags=[SEEN])
     b.add("INBOX", SAM, me, "Ridge walk on Sunday?", "Weather looks good for Sunday. Meet at the car park at 8? I'll bring the flask.\n\nSam", ago=150, flags=[SEEN, ANSWERED])

@@ -27,7 +27,8 @@ address uses the reserved `.example` domain or goes to a server on this machine.
 4. Click and type with `./screenshots.sh do mousemove 1428 1217 click 1`, move the pointer away with
    `do mousemove 30 2380`, and save with `./screenshots.sh shot mail-ticket`. The names are in
    `export.py`; `duo` is the home page's picture, with both apps.
-5. `python3 -I export.py work/raw ../../assets/img`, once `work/raw` has all of them.
+5. `python3 -I export.py work/raw ../../assets/img`. It replaces the pictures that are in `work/raw` and
+   leaves the rest.
 6. `./screenshots.sh down`.
 
 If a new shot moves things in the window, update that step's highlight in `TOUR` in

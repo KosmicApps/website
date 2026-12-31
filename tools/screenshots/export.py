@@ -4,6 +4,8 @@ Every picture is cut to the same frame: the window, with the same strip of wallp
 The home page's picture shows both apps on one desktop.
 
     python3 -I export.py RAW_FOLDER ../../assets/img
+
+Pictures with no raw capture in the folder are left as they are.
 """
 import pathlib
 import sys
@@ -19,6 +21,7 @@ NAMES = {
     "mail-newsletter": "mail/newsletter", "mail-ticket": "mail/ticket", "mail-thread": "mail/thread",
     "mail-weather": "mail/weather", "mail-attachments": "mail/attachments", "mail-starred": "mail/starred",
     "mail-composer": "mail/composer", "mail-bulk": "mail/bulk-select", "mail-accounts": "mail/add-account",
+    "mail-rules": "mail/rules",
     "ws-chat": "workspace/chat", "ws-calendar": "workspace/calendar", "ws-board": "workspace/board",
     "ws-call": "workspace/call", "ws-services": "workspace/services", "ws-home": "workspace/home",
 }
@@ -40,5 +43,7 @@ def export(raw, out, name):
 
 if __name__ == "__main__":
     raw, out = map(pathlib.Path, sys.argv[1:3])
+    names = [name for name in [*NAMES, "duo"] if (raw / f"{name}.png").exists()]
     with ProcessPoolExecutor(6) as pool:
-        list(pool.map(export, [raw] * 16, [out] * 16, [*NAMES, "duo"]))
+        list(pool.map(export, [raw] * len(names), [out] * len(names), names))
+    print("Exported", ", ".join(names))
