@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="dark" data-accent="aqua">
+<html lang="en" data-mode="dark" data-accent="sky">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KosmicWorkspace: your web apps in one COSMIC window</title>
-  <meta name="description" content="Keep Slack, Teams, Gmail, WhatsApp, GitHub and any other website side by side in one window for the COSMIC desktop, with separate profiles for work and home. Free and open source.">
+  <title>KosmicWorkspace: all your web apps in one native COSMIC app</title>
+  <meta name="description" content="Slack, Teams, Gmail, WhatsApp, GitHub and any website in one native window for the COSMIC desktop. Written in Rust, with no Electron. Separate work and home profiles. Free and open source.">
   <link rel="canonical" href="https://kosmicapps.com/workspace/">
   <meta property="og:url" content="https://kosmicapps.com/workspace/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KosmicApps">
-  <meta property="og:title" content="KosmicWorkspace: your web apps in one COSMIC window">
-  <meta property="og:description" content="Keep Slack, Teams, Gmail, WhatsApp, GitHub and any other website side by side in one window for the COSMIC desktop, with separate profiles for work and home. Free and open source.">
+  <meta property="og:title" content="KosmicWorkspace: all your web apps in one native COSMIC app">
+  <meta property="og:description" content="Slack, Teams, Gmail, WhatsApp, GitHub and any website in one native window for the COSMIC desktop. Written in Rust, with no Electron. Separate work and home profiles. Free and open source.">
   <meta property="og:image" content="https://kosmicapps.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KosmicApps: apps that feel at home on COSMIC">
+  <meta property="og:image:alt" content="KosmicApps: made for COSMIC, only COSMIC">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -32,7 +32,7 @@
     <nav aria-label="Main">
       <a href="/mail/">Mail</a>
       <a href="/workspace/" aria-current="page">Workspace</a>
-      <a href="/#how">How we build</a>
+      <a href="/#native">Why native</a>
       <a href="https://github.com/KosmicApps">GitHub</a>
     </nav>
     <span class="clock" aria-hidden="true"></span>
@@ -44,65 +44,79 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="app-id"><img src="/assets/img/workspace.svg" alt="" width="60" height="60">KosmicWorkspace</p>
-    <h1>Everything you work in, in one place.</h1>
-    <p class="lead">Your web apps side by side in a single COSMIC window. Click an icon or press Ctrl and a number to switch, and everything is where you left it.</p>
+    <h1>All your web apps. Not one Electron wrapper.</h1>
+    <p class="lead">Slack, Teams, Gmail, WhatsApp, GitHub and anything else with an address, in one native COSMIC app. Press Ctrl and a number, and you're there.</p>
     <div class="row"><a class="button" href="/#install">Install KosmicWorkspace</a><a class="button quiet" href="https://github.com/KosmicApps/KosmicWorkspace">View the source</a></div>
-    <div class="shot"><img src="/assets/img/workspace/chat.webp" srcset="/assets/img/workspace/chat-1050.webp 1050w, /assets/img/workspace/chat.webp 2100w" sizes="(max-width: 1440px) 94vw, 1330px" width="2100" height="1350" alt="KosmicWorkspace with a team chat open, and icons for five web apps down the side" fetchpriority="high"></div>
+    <div class="shot"><img src="/assets/img/workspace/chat-2200.webp" srcset="/assets/img/workspace/chat-1100.webp 1100w, /assets/img/workspace/chat-2200.webp 2200w" sizes="(max-width: 1440px) 94vw, 1330px" width="2200" height="1492" alt="KosmicWorkspace with a team chat open, and icons with unread counts for seven web apps down the side" fetchpriority="high"></div>
     <p class="hint">Our screenshots show the real app, with made-up people and pages.</p>
   </div>
 </section>
 
+<section class="versus wrap">
+  <h2>A real app. Not a browser in a costume.</h2>
+  <p class="lead">Ferdium and most apps like it are built on Electron: a web page that manages your other web pages. We started again. KosmicWorkspace is a compiled Rust app that draws its own window on your graphics card, and gives your pages the full Chromium engine they were made for.</p>
+  <table>
+    <thead><tr><td></td><th scope="col">Electron wrappers</th><th scope="col">KosmicWorkspace</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">The app itself</th><td>JavaScript and web pages</td><td>Native Rust, built with libcosmic</td></tr>
+      <tr><th scope="row">Made for</th><td>Windows, Mac and Linux at once</td><td>COSMIC</td></tr>
+      <tr><th scope="row">Looks like</th><td>Itself, on every desktop</td><td>Your accent, your corners, your frosted glass</td></tr>
+      <tr><th scope="row">Your web apps</th><td>Chromium</td><td>Chromium, sandboxed and kept up to date</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <section class="pair wrap" data-swap-root>
   <div data-swap>
-    <h2>Work ends. The window doesn't have to.</h2>
-    <p>Make a profile for each part of your life. Every profile has its own apps and its own sign-ins, so your work account never turns up in your weekend.</p>
-    <p>Try it:</p>
+    <h2>Clock off with one click.</h2>
+    <p>Make a profile for each part of your life. Every one has its own apps and its own sign-ins, so your work account never turns up in your weekend.</p>
+    <p>Go on, finish early:</p>
     <div class="seg"><button type="button" data-show="work" aria-pressed="true">Work</button><button type="button" data-show="home" aria-pressed="false">Home</button></div>
   </div>
   <div class="shot swap">
-    <div class="on" data-item="work"><img src="/assets/img/workspace/calendar.webp" srcset="/assets/img/workspace/calendar-1050.webp 1050w, /assets/img/workspace/calendar.webp 2100w" sizes="(max-width: 900px) 94vw, 62vw" width="2100" height="1350" alt="The Work profile, with a week&#x27;s calendar open" loading="lazy"></div>
-    <div data-item="home"><img src="/assets/img/workspace/home.webp" srcset="/assets/img/workspace/home-1050.webp 1050w, /assets/img/workspace/home.webp 2100w" sizes="(max-width: 900px) 94vw, 62vw" width="2100" height="1350" alt="The Home profile, with a personal inbox open and different apps down the side" loading="lazy"></div>
+    <div class="on" data-item="work"><img src="/assets/img/workspace/calendar-2200.webp" srcset="/assets/img/workspace/calendar-1100.webp 1100w, /assets/img/workspace/calendar-2200.webp 2200w" sizes="(max-width: 900px) 94vw, 62vw" width="2200" height="1492" alt="The Work profile, with a busy week&#x27;s calendar open" loading="lazy"></div>
+    <div data-item="home"><img src="/assets/img/workspace/home-2200.webp" srcset="/assets/img/workspace/home-1100.webp 1100w, /assets/img/workspace/home-2200.webp 2200w" sizes="(max-width: 900px) 94vw, 62vw" width="2200" height="1492" alt="The Home profile, with a personal inbox open and different apps down the side" loading="lazy"></div>
   </div>
 </section>
 
 <section class="pair flip wrap">
   <div>
-    <h2>Links know where to go.</h2>
-    <p>Click a ticket in a Slack message and it opens in Jira, right here. A Meet link opens in Meet. Anything else goes to your browser.</p>
-    <p>If you're on a call in the app a link belongs to, the link opens in your browser instead, so it can't cut you off.</p>
+    <h2>Links that know where they live.</h2>
+    <p>Click a ticket in a Slack message and it opens in Jira, right here. A Meet link opens in Meet. Everything else goes to your browser. No more nine tabs of the same board.</p>
+    <p>In the middle of a call? A link that would have replaced it opens in your browser instead, so you're never cut off.</p>
   </div>
-  <div class="shot"><img src="/assets/img/workspace/board.webp" srcset="/assets/img/workspace/board-1050.webp 1050w, /assets/img/workspace/board.webp 2100w" sizes="(max-width: 900px) 94vw, 62vw" width="2100" height="1350" alt="A project board open in KosmicWorkspace" loading="lazy"></div>
+  <div class="shot"><img src="/assets/img/workspace/board-2200.webp" srcset="/assets/img/workspace/board-1100.webp 1100w, /assets/img/workspace/board-2200.webp 2200w" sizes="(max-width: 900px) 94vw, 62vw" width="2200" height="1492" alt="A project board open in KosmicWorkspace" loading="lazy"></div>
 </section>
 
 <section class="pair wrap">
   <div>
-    <h2>Know when you're live.</h2>
-    <p>The status bar shows which app is using your camera, microphone or screen, even when you're looking at a different one.</p>
-    <p>Only the services you choose can ask for your camera and microphone, and screen sharing uses COSMIC's own picker.</p>
+    <h2>You'll always know when you're live.</h2>
+    <p>The status bar shows exactly which app has your camera or microphone, even from another app or another profile. One click takes you back to the call.</p>
+    <p>Screen sharing just works on Wayland, through COSMIC's own picker.</p>
   </div>
-  <div class="shot"><img src="/assets/img/workspace/call.webp" srcset="/assets/img/workspace/call-1050.webp 1050w, /assets/img/workspace/call.webp 2100w" sizes="(max-width: 900px) 94vw, 62vw" width="2100" height="1350" alt="A video call with four people. The status bar at the bottom shows Meet using the camera and microphone" loading="lazy"></div>
+  <div class="shot"><img src="/assets/img/workspace/call-2200.webp" srcset="/assets/img/workspace/call-1100.webp 1100w, /assets/img/workspace/call-2200.webp 2200w" sizes="(max-width: 900px) 94vw, 62vw" width="2200" height="1492" alt="A video call with four people. The status bar at the bottom shows Meet using the camera and microphone" loading="lazy"></div>
 </section>
 
 <section class="pair flip wrap">
   <div>
-    <h2>Set it up your way.</h2>
-    <p>Pick from 16 services, or add any website by its address. Put them in the order you like, turn notifications off for the noisy ones, and have it all open when you log in.</p>
+    <h2>If it has an address, it has a home here.</h2>
+    <p>Choose from 16 services or add any website. See what's unread at a glance, silence the noisy ones, and have it all waiting when you log in.</p>
     <ul class="services"><li>Slack</li><li>Teams</li><li>Discord</li><li>Telegram</li><li>WhatsApp</li><li>Gmail</li><li>Calendar</li><li>Meet</li><li>Drive</li><li>Google Chat</li><li>Outlook</li><li>Jira</li><li>Confluence</li><li>GitHub</li><li>Linear</li><li>Notion</li><li>Any website</li></ul>
   </div>
-  <div class="shot"><img src="/assets/img/workspace/settings.webp" srcset="/assets/img/workspace/settings-1050.webp 1050w, /assets/img/workspace/settings.webp 2100w" sizes="(max-width: 900px) 94vw, 62vw" width="2100" height="1350" alt="The settings page, with a list of services to add, and unread counts on the icons down the side" loading="lazy"></div>
+  <div class="shot"><img src="/assets/img/workspace/services-2200.webp" srcset="/assets/img/workspace/services-1100.webp 1100w, /assets/img/workspace/services-2200.webp 2200w" sizes="(max-width: 900px) 94vw, 62vw" width="2200" height="1492" alt="The settings page, with a list of services to add, and unread counts on the icons down the side" loading="lazy"></div>
 </section>
 
 <section class="how wrap">
-  <h2>It's early, and it's moving quickly.</h2>
+  <h2>Everything your browser tabs wish they were.</h2>
   <ul class="creed">
-    <li><h3>New in 0.2</h3><p>Ten more services, any website you like, unread counts on the icons, and downloads. Websites follow your light or dark theme too.</p></li>
-    <li><h3>A real browser inside</h3><p>Pages are shown by Chromium's engine, in its sandbox. That makes it a download of about 130 MB, and it's why we keep it up to date.</p></li>
-    <li><h3>What you'll need</h3><p>A 64-bit PC (x86_64) with Pop!_OS or Ubuntu 24.04 or newer, Debian 13 or newer, or Fedora 44 or 45.</p></li>
+    <li><h3>Full Chromium power</h3><p>Your apps run on the engine they're built and tested for, each page in Chromium's sandbox. Calls, notifications, copy and paste and downloads are all covered, and security fixes come with your system updates.</p></li>
+    <li><h3>Your secrets stay put</h3><p>No KosmicWorkspace account, no cloud, no tracking of our own. Sign-ins stay on your computer, and unread counts come from page titles and badges, never from reading your messages.</p></li>
+    <li><h3>Moving fast</h3><p>Version 0.2 brought ten more services, any website you like, unread counts and downloads. It runs on 64-bit PCs (x86_64) with Pop!_OS or Ubuntu 24.04 or newer, Debian 13 or newer, or Fedora 44 or 45. The download is about 130 MB, engine included.</p></li>
   </ul>
 </section>
 
 <section class="closing wrap">
-  <h2>Close some tabs.</h2>
+  <h2>Close some tabs. All&nbsp;of&nbsp;them.</h2>
   <div class="row"><a class="button" href="/#install">Install KosmicWorkspace</a><a class="button quiet" href="/mail/">Meet KosmicMail</a></div>
 </section>
 </main>

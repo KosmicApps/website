@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="dark" data-accent="aqua">
+<html lang="en" data-mode="dark" data-accent="sky">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KosmicMail: email for the COSMIC desktop</title>
-  <meta name="description" content="A fast, native mail app for Gmail, Outlook and any IMAP account, designed for the COSMIC desktop. Free and open source.">
+  <title>KosmicMail: the native mail app for the COSMIC desktop</title>
+  <meta name="description" content="Gmail, Outlook, iCloud and any IMAP account in a fast, native mail app made only for the COSMIC desktop. Written in Rust, frosted glass and all. Free and open source.">
   <link rel="canonical" href="https://kosmicapps.com/mail/">
   <meta property="og:url" content="https://kosmicapps.com/mail/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KosmicApps">
-  <meta property="og:title" content="KosmicMail: email for the COSMIC desktop">
-  <meta property="og:description" content="A fast, native mail app for Gmail, Outlook and any IMAP account, designed for the COSMIC desktop. Free and open source.">
+  <meta property="og:title" content="KosmicMail: the native mail app for the COSMIC desktop">
+  <meta property="og:description" content="Gmail, Outlook, iCloud and any IMAP account in a fast, native mail app made only for the COSMIC desktop. Written in Rust, frosted glass and all. Free and open source.">
   <meta property="og:image" content="https://kosmicapps.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KosmicApps: apps that feel at home on COSMIC">
+  <meta property="og:image:alt" content="KosmicApps: made for COSMIC, only COSMIC">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -32,7 +32,7 @@
     <nav aria-label="Main">
       <a href="/mail/" aria-current="page">Mail</a>
       <a href="/workspace/">Workspace</a>
-      <a href="/#how">How we build</a>
+      <a href="/#native">Why native</a>
       <a href="https://github.com/KosmicApps">GitHub</a>
     </nav>
     <span class="clock" aria-hidden="true"></span>
@@ -44,45 +44,67 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="app-id"><img src="/assets/img/mail.svg" alt="" width="60" height="60">KosmicMail</p>
-    <h1>All your mail. One calm window.</h1>
-    <p class="lead">A native mail app for Gmail, Outlook and any IMAP account. It opens quickly, follows your COSMIC theme, and keeps your mail on your computer.</p>
+    <h1>Email, finally worthy of your desktop.</h1>
+    <p class="lead">Every account you have, in a native Rust app made for COSMIC and nothing else. It sips memory, wears your theme and never lets a stranger near your mail.</p>
     <div class="row"><a class="button" href="/#install">Install KosmicMail</a><a class="button quiet" href="https://github.com/KosmicApps/KosmicMail">View the source</a></div>
-    <div class="shot"><img src="/assets/img/mail/inbox-newsletter.webp" srcset="/assets/img/mail/inbox-newsletter-1200.webp 1200w, /assets/img/mail/inbox-newsletter.webp 2337w" sizes="(max-width: 1440px) 94vw, 1330px" width="2337" height="1485" alt="KosmicMail with two accounts, an inbox, and a newsletter open in the reader" fetchpriority="high"></div>
+    <div class="shot"><img src="/assets/img/mail/newsletter-2200.webp" srcset="/assets/img/mail/newsletter-1100.webp 1100w, /assets/img/mail/newsletter-2200.webp 2200w" sizes="(max-width: 1440px) 94vw, 1330px" width="2200" height="1492" alt="KosmicMail with two accounts, an inbox, and a newsletter open in the reader" fetchpriority="high"></div>
   </div>
+</section>
+
+<section class="stats wrap" id="measured">
+  <dl>
+    <div><dt>116 MB</dt><dd>of memory, with two accounts and an HTML email open</dd></div>
+    <div><dt>0%</dt><dd>processor use while it sits idle, so your battery won't notice it</dd></div>
+    <div><dt>0</dt><dd>servers of ours between you and your mail</dd></div>
+  </dl>
+  <p class="fine">Measured with KosmicMail 0.4.0 and two small test accounts on a Ryzen 7 PC. Memory is proportional set size, and idle is between checks for new mail. Bigger mailboxes will use more.</p>
+</section>
+
+<section class="versus wrap">
+  <h2>Most mail apps were made for a different desktop. Or a different decade.</h2>
+  <table>
+    <thead><tr><td></td><th scope="col">The usual Linux mail app</th><th scope="col">KosmicMail</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Made for</th><td>GNOME, KDE, or everything at once</td><td>COSMIC</td></tr>
+      <tr><th scope="row">Built with</th><td>GTK, Qt or a web browser</td><td>Rust and libcosmic, like COSMIC itself</td></tr>
+      <tr><th scope="row">Looks like</th><td>A guest, whatever theme you find for it</td><td>Your accent, your corners, your frosted glass</td></tr>
+      <tr><th scope="row">Newsletters at night</th><td>Often a bright white rectangle</td><td>Adapted to your dark theme</td></tr>
+    </tbody>
+  </table>
 </section>
 
 <section class="tour wrap" aria-label="A tour of KosmicMail">
   <div class="tour-in">
     <div>
-      <article class="step" data-mark="69.45,4.85,29.95,94.14"><h3>Add an account in a minute</h3><p>Sign in to Gmail or Outlook in your browser, so your password never goes into the app. Or add any IMAP and SMTP server by hand.</p><img src="/assets/img/mail/add-account.webp" srcset="/assets/img/mail/add-account-1200.webp 1200w, /assets/img/mail/add-account.webp 2337w" sizes="100vw" width="2337" height="1485" alt="The accounts panel, with buttons to sign in with Google or Microsoft, or to add another server" loading="lazy"></article>
-      <article class="step" data-mark="0.60,4.85,15.96,91.72"><h3>Every account in one sidebar</h3><p>Home and work sit side by side, each with its own folders and unread counts. Collapse the sidebar when you want the room.</p><img src="/assets/img/mail/inbox-newsletter.webp" srcset="/assets/img/mail/inbox-newsletter-1200.webp 1200w, /assets/img/mail/inbox-newsletter.webp 2337w" sizes="100vw" width="2337" height="1485" alt="Two accounts in the sidebar, an inbox, and a newsletter open in the reader" loading="lazy"></article>
-      <article class="step" data-mark="18.31,10.64,29.31,20.94"><h3>Conversations stay together</h3><p>Replies are grouped in the message list. Open a conversation to see every message in order, and close it when you're done.</p><img src="/assets/img/mail/thread.webp" srcset="/assets/img/mail/thread-1200.webp 1200w, /assets/img/mail/thread.webp 2337w" sizes="100vw" width="2337" height="1485" alt="A two-message conversation opened in the message list" loading="lazy"></article>
-      <article class="step" data-mark="50.15,25.19,49.25,35.02"><h3>HTML mail, even in the dark</h3><p>Newsletters and receipts are drawn by a real browser engine, then adapted to your dark theme. Remote images stay blocked unless you allow them.</p><img src="/assets/img/mail/weather.webp" srcset="/assets/img/mail/weather-1200.webp 1200w, /assets/img/mail/weather.webp 2337w" sizes="100vw" width="2337" height="1485" alt="A weather newsletter shown in the reader in dark mode" loading="lazy"></article>
-      <article class="step" data-mark="50.32,23.84,37.66,6.40"><h3>Attachments up front</h3><p>Files are listed above the message with their names and sizes, so nothing hides at the bottom.</p><img src="/assets/img/mail/attachments.webp" srcset="/assets/img/mail/attachments-1200.webp 1200w, /assets/img/mail/attachments.webp 2337w" sizes="100vw" width="2337" height="1485" alt="A message with three pictures attached, listed above the text" loading="lazy"></article>
-      <article class="step" data-mark="18.31,21.01,29.31,8.42"><h3>Star what you'll need again</h3><p>Tickets, bookings, the thing to reply to later. Starred gathers them from every folder of the account.</p><img src="/assets/img/mail/starred.webp" srcset="/assets/img/mail/starred-1200.webp 1200w, /assets/img/mail/starred.webp 2337w" sizes="100vw" width="2337" height="1485" alt="A starred train ticket email with its PDF attached" loading="lazy"></article>
-      <article class="step" data-mark="25.07,15.76,49.85,68.55"><h3>Reply without losing your place</h3><p>The composer opens over your mail and quotes what you're answering. Save it and finish later if you like.</p><img src="/assets/img/mail/composer.webp" srcset="/assets/img/mail/composer-1200.webp 1200w, /assets/img/mail/composer.webp 2337w" sizes="100vw" width="2337" height="1485" alt="The composer open over the inbox, replying to a message" loading="lazy"></article>
-      <article class="step" data-mark="64.87,39.19,19.68,23.57"><h3>Tidy up in one go</h3><p>Select a handful of messages, or all of them, and archive, star or delete them together. Changes show at once, and are undone if the server says no.</p><img src="/assets/img/mail/bulk-select.webp" srcset="/assets/img/mail/bulk-select-1200.webp 1200w, /assets/img/mail/bulk-select.webp 2337w" sizes="100vw" width="2337" height="1485" alt="Five messages selected, with buttons to archive, delete or star them" loading="lazy"></article>
+      <article class="step" data-mark="63.6,12.2,30.9,77.3"><h3>Set up before the kettle boils</h3><p>Sign in to Gmail or Outlook in your browser, so your password never goes near the app. iCloud, Fastmail or your own server? Any IMAP account works.</p><img src="/assets/img/mail/add-account-2200.webp" srcset="/assets/img/mail/add-account-1100.webp 1100w, /assets/img/mail/add-account-2200.webp 2200w" sizes="100vw" width="2200" height="1492" alt="The accounts panel, with buttons to sign in with Google or Microsoft, or to add another server" loading="lazy"></article>
+      <article class="step" data-mark="5.4,12.2,16.4,77.3"><h3>Every account, one sidebar</h3><p>Home and work sit side by side, each with its own folders and unread counts. No more switching, no more wondering which inbox it went to.</p><img src="/assets/img/mail/newsletter-2200.webp" srcset="/assets/img/mail/newsletter-1100.webp 1100w, /assets/img/mail/newsletter-2200.webp 2200w" sizes="100vw" width="2200" height="1492" alt="Two accounts in the sidebar, an inbox, and a newsletter open in the reader" loading="lazy"></article>
+      <article class="step" data-mark="23.6,17.2,25.3,20.5"><h3>Conversations that stay together</h3><p>Replies are grouped right in the message list. Open one to see the whole story in order, and fold it away when you're done.</p><img src="/assets/img/mail/thread-2200.webp" srcset="/assets/img/mail/thread-1100.webp 1100w, /assets/img/mail/thread-2200.webp 2200w" sizes="100vw" width="2200" height="1492" alt="A two-message conversation opened in the message list" loading="lazy"></article>
+      <article class="step" data-mark="51.4,41.1,43.1,48.4"><h3>Beautiful after dark</h3><p>Tickets, receipts and newsletters are drawn by Servo, a real browser engine written in Rust, then adapted to your dark theme. Your eyes will thank you at midnight.</p><img src="/assets/img/mail/ticket-2200.webp" srcset="/assets/img/mail/ticket-1100.webp 1100w, /assets/img/mail/ticket-2200.webp 2200w" sizes="100vw" width="2200" height="1492" alt="A train ticket email shown in the reader in dark mode" loading="lazy"></article>
+      <article class="step" data-mark="51.7,33.1,38.3,6.7"><h3>Attachments up front</h3><p>Files sit above the message with their names and sizes, so nothing hides at the bottom.</p><img src="/assets/img/mail/attachments-2200.webp" srcset="/assets/img/mail/attachments-1100.webp 1100w, /assets/img/mail/attachments-2200.webp 2200w" sizes="100vw" width="2200" height="1492" alt="A message with three pictures attached, listed above the text" loading="lazy"></article>
+      <article class="step" data-mark="23.6,17.2,26.4,8.8"><h3>Star it, find it, done</h3><p>Tickets, bookings, the thing to reply to later. Starred gathers them from every folder of the account.</p><img src="/assets/img/mail/starred-2200.webp" srcset="/assets/img/mail/starred-1100.webp 1100w, /assets/img/mail/starred-2200.webp 2200w" sizes="100vw" width="2200" height="1492" alt="A starred train ticket email with its PDF attached" loading="lazy"></article>
+      <article class="step" data-mark="24.3,17.0,51.3,66.1"><h3>Reply without losing your place</h3><p>The composer floats over your mail and quotes what you're answering. Send from any of your addresses, or save it and finish later.</p><img src="/assets/img/mail/composer-2200.webp" srcset="/assets/img/mail/composer-1100.webp 1100w, /assets/img/mail/composer-2200.webp 2200w" sizes="100vw" width="2200" height="1492" alt="The composer open over the inbox, replying to a message" loading="lazy"></article>
+      <article class="step" data-mark="62.7,39.2,20.6,23.9"><h3>Inbox zero, in one go</h3><p>Pick a handful of messages, or all of them, and archive, star or delete them together. Changes show at once, with no waiting for the server.</p><img src="/assets/img/mail/bulk-select-2200.webp" srcset="/assets/img/mail/bulk-select-1100.webp 1100w, /assets/img/mail/bulk-select-2200.webp 2200w" sizes="100vw" width="2200" height="1492" alt="Four messages selected, with buttons to archive, delete or star them" loading="lazy"></article>
     </div>
     <div class="viewer" aria-hidden="true"><div class="frame">
-        <img src="/assets/img/mail/add-account.webp" srcset="/assets/img/mail/add-account-1200.webp 1200w, /assets/img/mail/add-account.webp 2337w" sizes="(max-width: 900px) 1px, 64vw" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/mail/inbox-newsletter.webp" srcset="/assets/img/mail/inbox-newsletter-1200.webp 1200w, /assets/img/mail/inbox-newsletter.webp 2337w" sizes="(max-width: 900px) 1px, 64vw" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/mail/thread.webp" srcset="/assets/img/mail/thread-1200.webp 1200w, /assets/img/mail/thread.webp 2337w" sizes="(max-width: 900px) 1px, 64vw" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/mail/weather.webp" srcset="/assets/img/mail/weather-1200.webp 1200w, /assets/img/mail/weather.webp 2337w" sizes="(max-width: 900px) 1px, 64vw" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/mail/attachments.webp" srcset="/assets/img/mail/attachments-1200.webp 1200w, /assets/img/mail/attachments.webp 2337w" sizes="(max-width: 900px) 1px, 64vw" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/mail/starred.webp" srcset="/assets/img/mail/starred-1200.webp 1200w, /assets/img/mail/starred.webp 2337w" sizes="(max-width: 900px) 1px, 64vw" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/mail/composer.webp" srcset="/assets/img/mail/composer-1200.webp 1200w, /assets/img/mail/composer.webp 2337w" sizes="(max-width: 900px) 1px, 64vw" width="2337" height="1485" alt="" loading="lazy">
-        <img src="/assets/img/mail/bulk-select.webp" srcset="/assets/img/mail/bulk-select-1200.webp 1200w, /assets/img/mail/bulk-select.webp 2337w" sizes="(max-width: 900px) 1px, 64vw" width="2337" height="1485" alt="" loading="lazy">
+        <img src="/assets/img/mail/add-account-2200.webp" srcset="/assets/img/mail/add-account-1100.webp 1100w, /assets/img/mail/add-account-2200.webp 2200w" sizes="(max-width: 900px) 1px, 64vw" width="2200" height="1492" alt="" loading="lazy">
+        <img src="/assets/img/mail/newsletter-2200.webp" srcset="/assets/img/mail/newsletter-1100.webp 1100w, /assets/img/mail/newsletter-2200.webp 2200w" sizes="(max-width: 900px) 1px, 64vw" width="2200" height="1492" alt="" loading="lazy">
+        <img src="/assets/img/mail/thread-2200.webp" srcset="/assets/img/mail/thread-1100.webp 1100w, /assets/img/mail/thread-2200.webp 2200w" sizes="(max-width: 900px) 1px, 64vw" width="2200" height="1492" alt="" loading="lazy">
+        <img src="/assets/img/mail/ticket-2200.webp" srcset="/assets/img/mail/ticket-1100.webp 1100w, /assets/img/mail/ticket-2200.webp 2200w" sizes="(max-width: 900px) 1px, 64vw" width="2200" height="1492" alt="" loading="lazy">
+        <img src="/assets/img/mail/attachments-2200.webp" srcset="/assets/img/mail/attachments-1100.webp 1100w, /assets/img/mail/attachments-2200.webp 2200w" sizes="(max-width: 900px) 1px, 64vw" width="2200" height="1492" alt="" loading="lazy">
+        <img src="/assets/img/mail/starred-2200.webp" srcset="/assets/img/mail/starred-1100.webp 1100w, /assets/img/mail/starred-2200.webp 2200w" sizes="(max-width: 900px) 1px, 64vw" width="2200" height="1492" alt="" loading="lazy">
+        <img src="/assets/img/mail/composer-2200.webp" srcset="/assets/img/mail/composer-1100.webp 1100w, /assets/img/mail/composer-2200.webp 2200w" sizes="(max-width: 900px) 1px, 64vw" width="2200" height="1492" alt="" loading="lazy">
+        <img src="/assets/img/mail/bulk-select-2200.webp" srcset="/assets/img/mail/bulk-select-1100.webp 1100w, /assets/img/mail/bulk-select-2200.webp 2200w" sizes="(max-width: 900px) 1px, 64vw" width="2200" height="1492" alt="" loading="lazy">
         <div class="mark"></div>
     </div></div>
   </div>
 </section>
 
 <section class="how wrap">
-  <h2>From your provider to your computer. That's the whole journey.</h2>
+  <h2>Your mail is none of our business.</h2>
   <ul class="creed">
-    <li><h3>Nothing in between</h3><p>KosmicMail connects straight to your mail provider over an encrypted connection. We have no servers for your mail to pass through.</p></li>
+    <li><h3>Nothing in between</h3><p>KosmicMail connects straight to your mail provider over an encrypted connection. We couldn't read your mail if we wanted to.</p></li>
     <li><h3>Locked away</h3><p>Passwords and sign-in tokens are kept in an encrypted file, and your desktop's secret storage holds the key.</p></li>
-    <li><h3>No one looking over your shoulder</h3><p>No analytics or telemetry. Remote images, which senders use to see when you open a message, are blocked by default.</p></li>
+    <li><h3>Senders can't watch you read</h3><p>Remote images, which senders use to see when you open a message, are blocked by default. And we have no analytics or telemetry of our own.</p></li>
   </ul>
 </section>
 
@@ -96,7 +118,7 @@
 </section>
 
 <section class="closing wrap">
-  <h2>Give your inbox a better home.</h2>
+  <h2>Your inbox deserves this desktop.</h2>
   <div class="row"><a class="button" href="/#install">Install KosmicMail</a><a class="button quiet" href="/workspace/">Meet KosmicWorkspace</a></div>
 </section>
 </main>

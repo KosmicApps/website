@@ -1,34 +1,34 @@
 # Screenshots
 
-Every picture of the app on this site is a real screenshot of KosmicMail. None of them may show
-anyone's real mail, so the app is run against a small local IMAP server full of invented mail for
-an invented person, Robin Ellis. Every address uses the reserved `.example` domain.
+Every picture of the apps on this site is a real screenshot, of the installed apps on COSMIC's own
+compositor. None of them may show anyone's real mail or messages, so the apps run on a separate,
+invisible desktop, against invented mail and web pages for an invented person, Robin Ellis. Every
+address uses the reserved `.example` domain or goes to a server on this machine.
 
-- `imap_server.py`: an IMAP server in Python's standard library. It listens on this machine only,
-  over TLS on port 1993, and keeps everything in memory, so a restart brings the original mail back.
-- `mail.py`: the invented mail, with two accounts (`robin@ellis.example` and
-  `robin@northlight.example`, password `screenshots`). Dates are relative to when the server starts.
-- `screenshots.sh`: starts the server, and runs the app with its own data, cache and config
-  folders in `work/`, so your real accounts and mail are never read or changed.
-- `crop_window.py`: crops a screenshot to the window and makes its corners transparent.
+- `screenshots.sh`: runs that desktop and the apps on it. Its settings, D-Bus and keyring are its
+  own, so your real apps can stay open.
+- `imap_server.py` and `mail.py`: a small IMAP server, and the mail in it. Dates are relative to when
+  it starts, and a restart brings the original mail back.
+- `pages_server.py` and `pages/`: a proxy that stands in for every website, and our own pages for it
+  to show. They're not copies of the real services.
+- `profiles.ron`: the KosmicWorkspace profiles in the pictures.
+- `wallpaper.py`: draws the wallpaper, which is ours. Its colours are what show through the glass.
+- `export.py`: cuts every shot to the same frame and saves it for the site.
 
 ## Taking the shots
 
-1. Quit KosmicMail if it's running: the app is single-instance, and a running copy would take over.
-2. `./screenshots.sh server`, and leave it running.
-3. In another terminal, `./screenshots.sh app ~/path/to/KosmicMail`. This builds and runs the app.
-4. The first time, add both accounts as **Custom IMAP/SMTP** accounts: the email address as the
-   username, password `screenshots`, IMAP server `localhost` port 1993, SMTP server `localhost`
-   port 1587. They are kept in `work/profile` for next time. There is no SMTP server, so
-   sending fails; the composer can still be shown.
-5. Take each shot as a **region** capture with a little wallpaper round the window, not a
-   window capture: a window capture flattens the app's translucent background onto white and
-   washes it out. Keep the window the same size and place for every shot, so the tour's
-   highlights line up.
-6. `python3 -I crop_window.py shot.png cropped.png` for each one. It finds the window's teal
-   focus border.
-7. Save each as WebP into `assets/img/mail/`, at full size and 1200 pixels wide. With Pillow:
-   `image.save("name.webp", quality=88, method=6)`.
+1. `sudo apt install weston xwayland xdotool`, and install the apps you want to show.
+2. `./screenshots.sh up`, then `./screenshots.sh mail` or `workspace`. Run one at a time, so its
+   window opens in the middle.
+3. The first time, add both accounts to KosmicMail as **Custom IMAP/SMTP** accounts:
+   `robin@ellis.example` and `robin@northlight.example`, password `screenshots`, IMAP server
+   `localhost` port 1993, SMTP server `localhost` port 1587. They're kept for next time. There is no
+   SMTP server, so sending fails; the composer can still be shown.
+4. Click and type with `./screenshots.sh do mousemove 1428 1217 click 1`, move the pointer away with
+   `do mousemove 30 2380`, and save with `./screenshots.sh shot mail-ticket`. The names are in
+   `export.py`; `duo` is the home page's picture, with both apps.
+5. `python3 -I export.py work/raw ../../assets/img`, once `work/raw` has all of them.
+6. `./screenshots.sh down`.
 
-If a new shot moves things in the window, update that step's `data-mark` in `index.html`: the
-highlight's left, top, width and height, as percentages of the cropped picture.
+If a new shot moves things in the window, update that step's highlight in `TOUR` in
+`tools/build.py`: its left, top, width and height, as percentages of the exported picture.

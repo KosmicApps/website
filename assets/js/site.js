@@ -1,4 +1,4 @@
-// KosmicApps website: the clock, the sky, the tiled desktop, the theme, and the install commands.
+// KosmicApps website: the clock, the sky, the theme, and the install commands.
 (() => {
   "use strict";
   const root = document.documentElement;
@@ -119,38 +119,6 @@
   swatches.forEach((b) => b.addEventListener("click", () => { save("accent", (root.dataset.accent = b.dataset.setAccent)); showTheme(); }));
   modes.forEach((b) => b.addEventListener("click", () => { save("mode", (root.dataset.mode = b.dataset.setMode)); showTheme(); }));
   if (swatches.length) showTheme();
-
-  // ---- The tiled desktop: the focused window gets the room.
-  const desk = document.querySelector(".desk");
-  if (desk) {
-    const tiles = all(".tile", desk);
-    const focus = (tile, move) => {
-      desk.dataset.focus = tile.dataset.tile;
-      tiles.forEach((t) => t.classList.toggle("on", t === tile));
-      if (move) tile.querySelector(".hit").focus({ preventScroll: true });
-    };
-    tiles.forEach((tile) => {
-      tile.querySelector(".hit").addEventListener("click", () => focus(tile));
-      tile.addEventListener("focusin", () => focus(tile));
-    });
-    // Like Super and the arrow keys in COSMIC: mail on the left, the other two stacked on the right.
-    const next = {
-      mail: { ArrowRight: "workspace" },
-      workspace: { ArrowLeft: "mail", ArrowDown: "theme" },
-      theme: { ArrowLeft: "mail", ArrowUp: "workspace" },
-    };
-    addEventListener("keydown", (e) => {
-      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
-      if (e.target !== document.body && !desk.contains(e.target)) return;
-      const to = next[desk.dataset.focus][e.key];
-      // Up and down still scroll the page unless the desktop has the focus.
-      if (!to || (e.target === document.body && /Up|Down/.test(e.key))) return;
-      const box = desk.getBoundingClientRect();
-      if (box.bottom < 0 || box.top > innerHeight) return;
-      e.preventDefault();
-      focus(tiles.find((t) => t.dataset.tile === to), true);
-    });
-  }
 
   // ---- Buttons that swap one picture for another.
   all("[data-swap]").forEach((group) => {

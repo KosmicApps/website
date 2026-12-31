@@ -3,5 +3,5 @@
   const root = document.documentElement;
   const saved = (key) => { try { return localStorage.getItem(key); } catch { return null; } };
   root.dataset.mode = saved("mode") || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
-  root.dataset.accent = saved("accent") || "aqua";
+  root.dataset.accent = saved("accent") || "sky";
 })();

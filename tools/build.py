@@ -11,7 +11,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://kosmicapps.com"
 
 LAYOUT = """<!DOCTYPE html>
-<html lang="en" data-mode="dark" data-accent="aqua">
+<html lang="en" data-mode="dark" data-accent="sky">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -24,7 +24,7 @@ LAYOUT = """<!DOCTYPE html>
   <meta property="og:image" content="{site}/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KosmicApps: apps that feel at home on COSMIC">
+  <meta property="og:image:alt" content="KosmicApps: made for COSMIC, only COSMIC">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -42,7 +42,7 @@ LAYOUT = """<!DOCTYPE html>
     <nav aria-label="Main">
       <a href="/mail/"{mail}>Mail</a>
       <a href="/workspace/"{workspace}>Workspace</a>
-      <a href="/#how">How we build</a>
+      <a href="/#native">Why native</a>
       <a href="https://github.com/KosmicApps">GitHub</a>
     </nav>
     <span class="clock" aria-hidden="true"></span>
@@ -68,42 +68,40 @@ LAYOUT = """<!DOCTYPE html>
 """
 
 
-def picture(folder, name, alt, sizes, eager=False, cls=""):
-    small, width, height = (1200, 2337, 1485) if folder == "mail" else (1050, 2100, 1350)
-    base = f"/assets/img/{folder}/{name}"
+def picture(path, alt, sizes, eager=False):
+    small, width, height = (1200, 2400, 1549) if path == "desktop" else (1100, 2200, 1492)
+    base = f"/assets/img/{path}"
     load = 'fetchpriority="high"' if eager else 'loading="lazy"'
-    klass = f' class="{cls}"' if cls else ""
-    return (f'<img{klass} src="{base}.webp" srcset="{base}-{small}.webp {small}w, {base}.webp {width}w" sizes="{sizes}" '
+    return (f'<img src="{base}-{width}.webp" srcset="{base}-{small}.webp {small}w, {base}-{width}.webp {width}w" sizes="{sizes}" '
             f'width="{width}" height="{height}" alt="{html.escape(alt)}" {load}>')
 
 
 # {{shot folder/name | alt text | sizes | eager}}
 def shot(match):
     parts = [p.strip() for p in match[1].split("|")]
-    folder, name = parts[0].split("/")
-    return picture(folder, name, parts[1], parts[2], eager="eager" in parts[3:])
+    return picture(parts[0], parts[1], parts[2], eager="eager" in parts[3:])
 
 
 # The mail tour: heading, text, picture, alt text, and the highlight's left, top, width and height
 # as percentages of the picture.
 TOUR = [
-    ("Add an account in a minute", "Sign in to Gmail or Outlook in your browser, so your password never goes into the app. Or add any IMAP and SMTP server by hand.", "add-account", "The accounts panel, with buttons to sign in with Google or Microsoft, or to add another server", "69.45,4.85,29.95,94.14"),
-    ("Every account in one sidebar", "Home and work sit side by side, each with its own folders and unread counts. Collapse the sidebar when you want the room.", "inbox-newsletter", "Two accounts in the sidebar, an inbox, and a newsletter open in the reader", "0.60,4.85,15.96,91.72"),
-    ("Conversations stay together", "Replies are grouped in the message list. Open a conversation to see every message in order, and close it when you're done.", "thread", "A two-message conversation opened in the message list", "18.31,10.64,29.31,20.94"),
-    ("HTML mail, even in the dark", "Newsletters and receipts are drawn by a real browser engine, then adapted to your dark theme. Remote images stay blocked unless you allow them.", "weather", "A weather newsletter shown in the reader in dark mode", "50.15,25.19,49.25,35.02"),
-    ("Attachments up front", "Files are listed above the message with their names and sizes, so nothing hides at the bottom.", "attachments", "A message with three pictures attached, listed above the text", "50.32,23.84,37.66,6.40"),
-    ("Star what you'll need again", "Tickets, bookings, the thing to reply to later. Starred gathers them from every folder of the account.", "starred", "A starred train ticket email with its PDF attached", "18.31,21.01,29.31,8.42"),
-    ("Reply without losing your place", "The composer opens over your mail and quotes what you're answering. Save it and finish later if you like.", "composer", "The composer open over the inbox, replying to a message", "25.07,15.76,49.85,68.55"),
-    ("Tidy up in one go", "Select a handful of messages, or all of them, and archive, star or delete them together. Changes show at once, and are undone if the server says no.", "bulk-select", "Five messages selected, with buttons to archive, delete or star them", "64.87,39.19,19.68,23.57"),
+    ("Set up before the kettle boils", "Sign in to Gmail or Outlook in your browser, so your password never goes near the app. iCloud, Fastmail or your own server? Any IMAP account works.", "add-account", "The accounts panel, with buttons to sign in with Google or Microsoft, or to add another server", "63.6,12.2,30.9,77.3"),
+    ("Every account, one sidebar", "Home and work sit side by side, each with its own folders and unread counts. No more switching, no more wondering which inbox it went to.", "newsletter", "Two accounts in the sidebar, an inbox, and a newsletter open in the reader", "5.4,12.2,16.4,77.3"),
+    ("Conversations that stay together", "Replies are grouped right in the message list. Open one to see the whole story in order, and fold it away when you're done.", "thread", "A two-message conversation opened in the message list", "23.6,17.2,25.3,20.5"),
+    ("Beautiful after dark", "Tickets, receipts and newsletters are drawn by Servo, a real browser engine written in Rust, then adapted to your dark theme. Your eyes will thank you at midnight.", "ticket", "A train ticket email shown in the reader in dark mode", "51.4,41.1,43.1,48.4"),
+    ("Attachments up front", "Files sit above the message with their names and sizes, so nothing hides at the bottom.", "attachments", "A message with three pictures attached, listed above the text", "51.7,33.1,38.3,6.7"),
+    ("Star it, find it, done", "Tickets, bookings, the thing to reply to later. Starred gathers them from every folder of the account.", "starred", "A starred train ticket email with its PDF attached", "23.6,17.2,26.4,8.8"),
+    ("Reply without losing your place", "The composer floats over your mail and quotes what you're answering. Send from any of your addresses, or save it and finish later.", "composer", "The composer open over the inbox, replying to a message", "24.3,17.0,51.3,66.1"),
+    ("Inbox zero, in one go", "Pick a handful of messages, or all of them, and archive, star or delete them together. Changes show at once, with no waiting for the server.", "bulk-select", "Four messages selected, with buttons to archive, delete or star them", "62.7,39.2,20.6,23.9"),
 ]
 
 
 def tour():
     steps = "\n".join(
         f'      <article class="step" data-mark="{mark}"><h3>{title}</h3><p>{text}</p>'
-        f'{picture("mail", name, alt, "100vw")}</article>'
+        f'{picture(f"mail/{name}", alt, "100vw")}</article>'
         for title, text, name, alt, mark in TOUR)
-    frames = "\n".join("        " + picture("mail", name, "", "(max-width: 900px) 1px, 64vw") for _, _, name, _, _ in TOUR)
+    frames = "\n".join("        " + picture(f"mail/{name}", "", "(max-width: 900px) 1px, 64vw") for _, _, name, _, _ in TOUR)
     return f"""<div class="tour-in">
     <div>
 {steps}

@@ -1,0 +1,22 @@
+/* Shared look of the stand-in pages. They are our own designs, not copies of the real services. */
+:root { color-scheme: dark; --bg: #14161d; --side: #0f1117; --card: #1e212b; --line: #2a2e3a; --text: #eef0f6; --muted: #9aa1b3; --accent: #7dc9ff; }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--text); font: 15px/1.5 "Open Sans", "Noto Sans", sans-serif; display: flex; overflow: hidden; }
+b, strong, h1, h2, h3 { font-weight: 650; }
+.side { width: 232px; flex: none; background: var(--side); padding: 20px 12px; display: flex; flex-direction: column; gap: 2px; border-right: 1px solid var(--line); }
+.side h2 { font-size: 17px; padding: 0 10px 12px; }
+.side h3 { font-size: 12px; color: var(--muted); padding: 16px 10px 6px; }
+.side a { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 8px; color: #c3c8d6; }
+.side a.on { background: color-mix(in srgb, var(--accent) 20%, transparent); color: #fff; }
+.side a b { margin-left: auto; background: var(--accent); color: #08131c; font-size: 12px; padding: 0 7px; border-radius: 9px; line-height: 19px; }
+.main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; gap: 14px; height: 62px; flex: none; padding: 0 24px; border-bottom: 1px solid var(--line); }
+.top h1 { font-size: 18px; } .top > span { color: var(--muted); } .top .end { margin-left: auto; display: flex; align-items: center; }
+.av { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; flex: none; font-weight: 700; color: #14161d; font-size: 15px; }
+.av.s { width: 28px; height: 28px; font-size: 12px; border-radius: 50%; }
+.top .av { margin-left: -7px; box-shadow: 0 0 0 2px var(--bg); }
+.maya { background: linear-gradient(135deg, #ffc79a, #f08a6b); } .tom { background: linear-gradient(135deg, #a9e6b4, #55b98a); }
+.priya { background: linear-gradient(135deg, #d9bcff, #9a78f0); } .sam { background: linear-gradient(135deg, #a5d8ff, #4c9bee); } .robin { background: linear-gradient(135deg, #9df0e4, #35b3b8); }
+.top h1, .top > span { white-space: nowrap; }
+@media (max-width: 860px) { .side { width: 190px; } .top > span { display: none; } }

@@ -125,7 +125,7 @@ BOOKS_HTML = """<!DOCTYPE html>
   <table cellpadding="0" cellspacing="6"><tr>
     <td style="width:34px;height:150px;background:#9a3b26;border-radius:3px"></td>
     <td style="width:26px;height:150px;background:#2f4858;border-radius:3px"></td>
-    <td style="width:40px;height:150px;background:#b07d2a;border-radius:3px"></td>
+    <td style="width:40px;height:150px;background:#3f7f86;border-radius:3px"></td>
     <td style="width:30px;height:150px;background:#5b7553;border-radius:3px"></td>
     <td style="width:22px;height:150px;background:#c46a4b;border-radius:3px"></td>
     <td style="width:36px;height:150px;background:#3d3a5c;border-radius:3px"></td>
@@ -152,7 +152,7 @@ TICKET_HTML = """<!DOCTYPE html>
 <tr><td style="padding:0 28px;font-size:28px;font-weight:bold;letter-spacing:2px">K7Q-4MRT</td></tr>
 <tr><td style="padding:20px 28px">
   <table width="100%" cellpadding="0" cellspacing="0" style="border:1px solid #d6dee3;border-radius:8px">
-  <tr><td style="padding:16px"><div style="font-size:13px;color:#5a6b75">Mon 22 Dec &middot; 09:04</div><div style="font-size:20px;font-weight:bold">Bristol Temple Meads</div></td>
+  <tr><td style="padding:16px"><div style="font-size:13px;color:#5a6b75">Fri 8 Jan &middot; 09:04</div><div style="font-size:20px;font-weight:bold">Bristol Temple Meads</div></td>
       <td style="padding:16px;font-size:22px;color:#0f5c6e" align="center">&rarr;</td>
       <td style="padding:16px" align="right"><div style="font-size:13px;color:#5a6b75">14:37</div><div style="font-size:20px;font-weight:bold">Edinburgh Waverley</div></td></tr>
   <tr><td colspan="3" style="padding:12px 16px;border-top:1px solid #d6dee3;font-size:14px;color:#5a6b75">Coach C &middot; Seats 41, 42 &middot; 2 adults &middot; Off-peak return</td></tr>
@@ -189,12 +189,12 @@ def home(b):
               ("summit.png", "image/png", png(320, 200, (250, 200, 140), (110, 60, 80))),
           ])
     b.add("INBOX", HEARTHSIDE, me, "Twelve books for the darkest weeks of the year", "Twelve books for the darkest weeks of the year. Read it at https://hearthside.example/winter", ago=8, html=BOOKS_HTML)
-    b.add("INBOX", RAIL, me, "Your tickets: Bristol to Edinburgh, 22 December", "Booking reference K7Q-4MRT. Mon 22 Dec, 09:04 Bristol Temple Meads to 14:37 Edinburgh Waverley. Coach C, seats 41 and 42.",
+    b.add("INBOX", RAIL, me, "Your tickets: Bristol to Edinburgh, 8 January", "Booking reference K7Q-4MRT. Fri 8 Jan, 09:04 Bristol Temple Meads to 14:37 Edinburgh Waverley. Coach C, seats 41 and 42.",
           ago=20, flags=[SEEN, STAR], html=TICKET_HTML, attachments=[("e-tickets.pdf", "application/pdf", pdf("Coastline Rail e-tickets K7Q-4MRT"))])
     book = [b.add("INBOX", PRIYA, me + [TOM], "Book club: January pick", "Hello both,\n\nShortlist for January: the lighthouse one, the Norwegian ghost story, or the very long family saga Tom keeps mentioning.\n\nVotes by Friday please!\n\nPriya", ago=46, flags=[SEEN])]
     book.append(b.add("INBOX", TOM, [PRIYA, ME_HOME], "Re: Book club: January pick", "Saga. It's 800 pages but you won't notice. Trust me.\n\nTom", ago=40, flags=[SEEN], reply_to=book))
     b.add("INBOX", FORECAST, me, "Weekend: crisp, clear and cold", "Frost on the tops by Sunday morning. Good visibility until Monday.", ago=50, flags=[SEEN], html=FORECAST_HTML)
-    b.add("INBOX", SURGERY, me, "Reminder: check-up on 6 January at 10:20", "Hello Robin,\n\nThis is a reminder of your check-up at Elm Street Dental on Tuesday 6 January at 10:20.\n\nIf you need to change it, just reply to this email.\n\nElm Street Dental", ago=74, flags=[SEEN])
+    b.add("INBOX", SURGERY, me, "Reminder: check-up on 6 January at 10:20", "Hello Robin,\n\nThis is a reminder of your check-up at Elm Street Dental on Wednesday 6 January at 10:20.\n\nIf you need to change it, just reply to this email.\n\nElm Street Dental", ago=74, flags=[SEEN])
     b.add("INBOX", ALLOTMENT, me, "Seed swap and AGM, 17 January", "Dear plot holders,\n\nThe seed swap is back in the village hall on 17 January, followed by the AGM. Bring spare seed in labelled envelopes, and a mug.\n\nThe committee", ago=96, flags=[SEEN])
     b.add("INBOX", ENERGY, me, "Your December statement is ready", "Your statement for December is ready to view in your account. Nothing to pay: you're £18.40 in credit.", ago=120, flags=[SEEN])
     b.add("INBOX", SAM, me, "Ridge walk on Sunday?", "Weather looks good for Sunday. Meet at the car park at 8? I'll bring the flask.\n\nSam", ago=150, flags=[SEEN, ANSWERED])
@@ -202,7 +202,7 @@ def home(b):
     b.add("Archive", RAIL, me, "Your journey is confirmed", "Thanks for travelling with Coastline Rail.", ago=900, flags=[SEEN])
     b.add("Drafts", ME_HOME, [PRIYA], "Re: Book club: January pick", "Saga gets my vote too, as long as we give ourselves", ago=3, flags=[SEEN, "\\Draft"])
     b.add("Spam", LOTTERY, me, "You have been selected!!!", "Claim your prize now.", ago=12)
-    b.add("Travel", RAIL, me, "Seat reservations for your return", "Your seats for the return journey on 2 January are confirmed.", ago=200, flags=[SEEN])
+    b.add("Travel", RAIL, me, "Seat reservations for your return", "Your seats for the return journey on 12 January are confirmed.", ago=200, flags=[SEEN])
     b.add("Receipts", HEARTHSIDE, me, "Your order from Hearthside Books", "Thanks for your order. Two books, collected in the shop.", ago=300, flags=[SEEN])
 
 

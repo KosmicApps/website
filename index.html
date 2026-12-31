@@ -1,20 +1,20 @@
 <!DOCTYPE html>
-<html lang="en" data-mode="dark" data-accent="aqua">
+<html lang="en" data-mode="dark" data-accent="sky">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KosmicApps: apps for the COSMIC desktop</title>
-  <meta name="description" content="Free, open source apps designed and built for the COSMIC desktop. KosmicMail for your email, and KosmicWorkspace for the web apps you work in.">
+  <title>KosmicApps: native apps made only for the COSMIC desktop</title>
+  <meta name="description" content="Fast, native apps built in Rust for the COSMIC desktop, and nothing else. KosmicMail for your email, KosmicWorkspace for Slack, Teams, Gmail and the rest. No Electron. Free and open source.">
   <link rel="canonical" href="https://kosmicapps.com/">
   <meta property="og:url" content="https://kosmicapps.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KosmicApps">
-  <meta property="og:title" content="KosmicApps: apps for the COSMIC desktop">
-  <meta property="og:description" content="Free, open source apps designed and built for the COSMIC desktop. KosmicMail for your email, and KosmicWorkspace for the web apps you work in.">
+  <meta property="og:title" content="KosmicApps: native apps made only for the COSMIC desktop">
+  <meta property="og:description" content="Fast, native apps built in Rust for the COSMIC desktop, and nothing else. KosmicMail for your email, KosmicWorkspace for Slack, Teams, Gmail and the rest. No Electron. Free and open source.">
   <meta property="og:image" content="https://kosmicapps.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="KosmicApps: apps that feel at home on COSMIC">
+  <meta property="og:image:alt" content="KosmicApps: made for COSMIC, only COSMIC">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/assets/img/logo.svg" type="image/svg+xml">
   <link rel="icon" href="/assets/img/favicon-32.png" type="image/png" sizes="32x32">
@@ -32,7 +32,7 @@
     <nav aria-label="Main">
       <a href="/mail/">Mail</a>
       <a href="/workspace/">Workspace</a>
-      <a href="/#how">How we build</a>
+      <a href="/#native">Why native</a>
       <a href="https://github.com/KosmicApps">GitHub</a>
     </nav>
     <span class="clock" aria-hidden="true"></span>
@@ -44,62 +44,51 @@
   <canvas id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero-copy">
-      <h1>Apps that feel at home on COSMIC.</h1>
-      <p class="lead">KosmicApps is a small software company with one desktop in mind. We design and build free apps for COSMIC™ that match your theme, tile with your windows and update with your system.</p>
-      <div class="row"><a class="button" href="#install">Install the apps</a><a class="button quiet" href="#mail">See what they do</a></div>
+      <h1>Made for COSMIC. Only&nbsp;COSMIC.</h1>
+      <p class="lead">You didn't pick the best-looking desktop on Linux to fill it with Electron wrappers and mail apps from 2004. KosmicMail and KosmicWorkspace are native Rust apps, built with COSMIC's own toolkit, right down to the frosted glass.</p>
+      <div class="row"><a class="button" href="#install">Install free</a><a class="button quiet" href="#native">See the difference</a></div>
     </div>
-    <div class="desk" data-focus="mail" role="group" aria-label="A desktop with three tiled windows">
-      <div class="tile on" data-tile="mail">
-        <img src="/assets/img/mail/inbox-newsletter.webp" srcset="/assets/img/mail/inbox-newsletter-1200.webp 1200w, /assets/img/mail/inbox-newsletter.webp 2337w" sizes="(max-width: 900px) 100vw, 66vw" width="2337" height="1485" alt="KosmicMail with two accounts, an inbox, and a newsletter open in the reader" fetchpriority="high">
-        <button class="hit" type="button" aria-label="Focus the KosmicMail window"></button>
-        <a class="name" href="/mail/"><img src="/assets/img/mail.svg" alt="" width="26" height="26">KosmicMail</a>
-      </div>
-      <div class="stack">
-        <div class="tile" data-tile="workspace">
-          <img src="/assets/img/workspace/chat.webp" srcset="/assets/img/workspace/chat-1050.webp 1050w, /assets/img/workspace/chat.webp 2100w" sizes="(max-width: 900px) 100vw, 66vw" width="2100" height="1350" alt="KosmicWorkspace with a team chat open, and icons for five web apps down the side" fetchpriority="high">
-          <button class="hit" type="button" aria-label="Focus the KosmicWorkspace window"></button>
-          <a class="name" href="/workspace/"><img src="/assets/img/workspace.svg" alt="" width="26" height="26">KosmicWorkspace</a>
-        </div>
-        <div class="tile theme" data-tile="theme">
-          <button class="hit" type="button" aria-label="Focus the appearance window"></button>
-          <h2>Pick your colour</h2>
-          <p>On COSMIC, our apps take your accent colour. Here, the page does.</p>
-          <div class="controls">
-            <div class="swatches" role="group" aria-label="Accent colour">
-              <button type="button" data-set-accent="aqua" aria-label="Aqua" style="--c:#63d0df"></button>
-              <button type="button" data-set-accent="blue" aria-label="Blue" style="--c:#82b5f7"></button>
-              <button type="button" data-set-accent="violet" aria-label="Violet" style="--c:#c4a5f7"></button>
-              <button type="button" data-set-accent="pink" aria-label="Pink" style="--c:#f59db9"></button>
-              <button type="button" data-set-accent="orange" aria-label="Orange" style="--c:#f6ab6b"></button>
-              <button type="button" data-set-accent="green" aria-label="Green" style="--c:#93d29d"></button>
-            </div>
-            <div class="seg" role="group" aria-label="Light or dark">
-              <button type="button" data-set-mode="dark">Dark</button><button type="button" data-set-mode="light">Light</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-    <p class="hint">Click a window to give it the room, or move between them with <kbd>←</kbd> <kbd>→</kbd></p>
+    <div class="shot"><img src="/assets/img/desktop-2400.webp" srcset="/assets/img/desktop-1200.webp 1200w, /assets/img/desktop-2400.webp 2400w" sizes="(max-width: 1440px) 94vw, 1330px" width="2400" height="1549" alt="KosmicMail and KosmicWorkspace open together on a COSMIC desktop, with the wallpaper glowing through their frosted glass windows" fetchpriority="high"></div>
+    <p class="hint">Real apps, real COSMIC, real glass. Only the people and messages are made up.</p>
   </div>
+</section>
+
+<section class="how wrap" id="native">
+  <h2>Other apps run on COSMIC. Ours belong to it.</h2>
+  <ul class="creed">
+    <li><h3>Not another Electron app</h3><p>Our windows, menus, lists and settings are compiled Rust, drawn on your graphics card by libcosmic, the toolkit behind COSMIC's own Files, Settings and Terminal. No web page dressed up as an app.</p></li>
+    <li><h3>Your theme, all the way through</h3><p>Accent colour, corner radius, light or dark, density, frosted glass. Change it in COSMIC Settings and our apps change with it. There's no theme to install and nothing to match by hand.</p>
+      <div class="controls"><span>Try it on this page:</span>
+        <div class="swatches" role="group" aria-label="Accent colour">
+          <button type="button" data-set-accent="sky" aria-label="Sky" style="--c:#7dc9ff"></button>
+          <button type="button" data-set-accent="aqua" aria-label="Aqua" style="--c:#63d0df"></button>
+          <button type="button" data-set-accent="violet" aria-label="Violet" style="--c:#c4a5f7"></button>
+          <button type="button" data-set-accent="pink" aria-label="Pink" style="--c:#f59db9"></button>
+          <button type="button" data-set-accent="orange" aria-label="Orange" style="--c:#f6ab6b"></button>
+          <button type="button" data-set-accent="green" aria-label="Green" style="--c:#93d29d"></button>
+        </div>
+        <div class="seg" role="group" aria-label="Light or dark"><button type="button" data-set-mode="dark">Dark</button><button type="button" data-set-mode="light">Light</button></div>
+      </div></li>
+    <li><h3>We'll never water it down</h3><p>No Windows version, no Mac version, no lowest common denominator. When COSMIC gets something new, supporting it is the whole job.</p></li>
+  </ul>
 </section>
 
 <section class="app wrap" id="mail">
   <div class="app-head">
     <div>
       <p class="app-id"><img src="/assets/img/mail.svg" alt="" width="60" height="60">KosmicMail</p>
-      <h2>Email that looks like it came with your desktop.</h2>
+      <h2>The mail app COSMIC deserves.</h2>
     </div>
     <div>
-      <p class="lead">Gmail, Outlook and any IMAP account, together in one fast, native app. It talks straight to your mail provider and keeps your mail on your computer.</p>
-      <div class="row"><a class="button quiet" href="/mail/">Tour KosmicMail</a></div>
+      <p class="lead">Gmail, Outlook, iCloud, Fastmail or your own server, in one beautiful window. It's light on memory, silent when idle, and your mail goes straight from your provider to you.</p>
+      <div class="row"><a class="button" href="/mail/">Tour KosmicMail</a></div>
     </div>
   </div>
-  <div class="shot"><img src="/assets/img/mail/thread.webp" srcset="/assets/img/mail/thread-1200.webp 1200w, /assets/img/mail/thread.webp 2337w" sizes="(max-width: 1440px) 94vw, 1330px" width="2337" height="1485" alt="KosmicMail showing a conversation about Saturday lunch, in the colours of the desktop" loading="lazy"></div>
+  <div class="shot"><img src="/assets/img/mail/ticket-2200.webp" srcset="/assets/img/mail/ticket-1100.webp 1100w, /assets/img/mail/ticket-2200.webp 2200w" sizes="(max-width: 1440px) 94vw, 1330px" width="2200" height="1492" alt="KosmicMail with two accounts in the sidebar and a train ticket email open, adapted to dark mode" loading="lazy"></div>
   <div class="facts">
-    <div><h3>All your accounts</h3><p>Sign in to Google or Microsoft in your browser, or add your own server. Each account keeps its own folders.</p></div>
-    <div><h3>Newsletters done properly</h3><p>A real browser engine draws HTML mail and adapts it to dark mode. Remote images stay off until you allow them.</p></div>
-    <div><h3>There when you need it</h3><p>Close the window and it carries on checking for mail from the tray.</p></div>
+    <div><h3>116 MB of memory. That's it.</h3><p>That's with two accounts and an HTML email open. Sitting idle, it uses no processor time we could measure.<a href="/mail/#measured" aria-label="How we measured">*</a></p></div>
+    <div><h3>Dark mode that reaches the email</h3><p>Glaring white newsletters are adapted to your dark theme by Servo, a browser engine that's written in Rust too.</p></div>
+    <div><h3>Private by design</h3><p>No KosmicMail account, no servers in the middle, no tracking. Remote images stay blocked until you say so.</p></div>
   </div>
 </section>
 
@@ -107,50 +96,49 @@
   <div class="app-head">
     <div>
       <p class="app-id"><img src="/assets/img/workspace.svg" alt="" width="60" height="60">KosmicWorkspace</p>
-      <h2>The web apps you live in, in one window.</h2>
+      <h2>Slack, Teams, Gmail. Zero&nbsp;Electron.</h2>
     </div>
     <div>
-      <p class="lead">Slack, Teams, Gmail, WhatsApp, GitHub and any other website you use, side by side and signed in. No more hunting for the right browser tab.</p>
-      <div class="row"><a class="button quiet" href="/workspace/">Explore KosmicWorkspace</a></div>
+      <p class="lead">Ferdium and its cousins put your web apps inside yet another web app. KosmicWorkspace puts them inside a real one: a native COSMIC window, with full Chromium power for the pages and nothing wasted around them.</p>
+      <div class="row"><a class="button" href="/workspace/">Explore KosmicWorkspace</a></div>
     </div>
   </div>
   <div class="follow">
     <div class="links" data-swap>
-      <p>Links open where they belong. Someone sends you one of these. Where does it go?</p>
-      <button type="button" data-show="board" aria-pressed="true"><code>northlight.atlassian.net/browse/NL-214</code><span>To Jira, in the same window</span></button>
-      <button type="button" data-show="call" aria-pressed="false"><code>meet.google.com/trail-review</code><span>To Meet, ready to join</span></button>
-      <button type="button" data-show="chat" aria-pressed="false"><code>northlight.slack.com/archives/trail-app</code><span>To Slack, beside everything else</span></button>
-      <button type="button" data-show="away" aria-pressed="false"><code>walkhighlands.example/routes</code><span>To your usual browser</span></button>
+      <p>It even knows where links go. Someone sends you one of these:</p>
+      <button type="button" data-show="board" aria-pressed="true"><code>northlight.atlassian.net/browse/NL-214</code><span>Opens in Jira, in the same window</span></button>
+      <button type="button" data-show="call" aria-pressed="false"><code>meet.google.com/trail-review</code><span>Opens in Meet, ready to join</span></button>
+      <button type="button" data-show="chat" aria-pressed="false"><code>northlight.slack.com/archives/trail-app</code><span>Opens in Slack, not in a new tab</span></button>
+      <button type="button" data-show="away" aria-pressed="false"><code>walkhighlands.example/routes</code><span>Opens in your usual browser</span></button>
     </div>
     <div class="shot swap">
-      <div class="on" data-item="board"><img src="/assets/img/workspace/board.webp" srcset="/assets/img/workspace/board-1050.webp 1050w, /assets/img/workspace/board.webp 2100w" sizes="(max-width: 900px) 94vw, 66vw" width="2100" height="1350" alt="A project board open in KosmicWorkspace" loading="lazy"></div>
-      <div data-item="call"><img src="/assets/img/workspace/call.webp" srcset="/assets/img/workspace/call-1050.webp 1050w, /assets/img/workspace/call.webp 2100w" sizes="(max-width: 900px) 94vw, 66vw" width="2100" height="1350" alt="A video call with four people. The status bar shows that Meet is using the camera and microphone" loading="lazy"></div>
-      <div data-item="chat"><img src="/assets/img/workspace/chat.webp" srcset="/assets/img/workspace/chat-1050.webp 1050w, /assets/img/workspace/chat.webp 2100w" sizes="(max-width: 900px) 94vw, 66vw" width="2100" height="1350" alt="A team chat open in KosmicWorkspace" loading="lazy"></div>
+      <div class="on" data-item="board"><img src="/assets/img/workspace/board-2200.webp" srcset="/assets/img/workspace/board-1100.webp 1100w, /assets/img/workspace/board-2200.webp 2200w" sizes="(max-width: 900px) 94vw, 66vw" width="2200" height="1492" alt="A project board open in KosmicWorkspace" loading="lazy"></div>
+      <div data-item="call"><img src="/assets/img/workspace/call-2200.webp" srcset="/assets/img/workspace/call-1100.webp 1100w, /assets/img/workspace/call-2200.webp 2200w" sizes="(max-width: 900px) 94vw, 66vw" width="2200" height="1492" alt="A video call with four people. The status bar shows that Meet is using the camera and microphone" loading="lazy"></div>
+      <div data-item="chat"><img src="/assets/img/workspace/chat-2200.webp" srcset="/assets/img/workspace/chat-1100.webp 1100w, /assets/img/workspace/chat-2200.webp 2200w" sizes="(max-width: 900px) 94vw, 66vw" width="2200" height="1492" alt="A team chat open in KosmicWorkspace" loading="lazy"></div>
       <div class="away" data-item="away"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg><b>Opens in your browser</b><span>Links that don't belong to one of your apps stay out of the way.</span></div>
     </div>
   </div>
   <div class="facts">
-    <div><h3>Work and home, apart</h3><p>Each profile has its own apps and its own sign-ins. Switch between them from the status bar.</p></div>
-    <div><h3>You know when you're live</h3><p>The status bar shows which app is using your camera, microphone or screen.</p></div>
-    <div><h3>Calls that work</h3><p>Video calls and screen sharing go through COSMIC's own screen picker.</p></div>
+    <div><h3>Work and home, truly apart</h3><p>Each profile has its own apps and its own sign-ins. Change over from the status bar, and Friday evening looks nothing like Friday afternoon.</p></div>
+    <div><h3>Never on camera by surprise</h3><p>The status bar shows which app has your camera or microphone, even when you're looking at a different one.</p></div>
+    <div><h3>Screen sharing that works</h3><p>On Wayland, through COSMIC's own picker. Share a window or a screen and get on with the meeting.</p></div>
   </div>
 </section>
 
 <section class="how wrap" id="how">
-  <h2>We'd rather make a few apps, and make them well.</h2>
+  <h2>No catch. We checked.</h2>
   <ul class="creed">
-    <li><h3>Built with COSMIC's own toolkit</h3><p>Every app is written in Rust with libcosmic, the same toolkit COSMIC's own apps use. That's why the buttons, the colours and the tiling feel right.</p></li>
-    <li><h3>Your things stay yours</h3><p>We run no servers for our apps, and there's no account to make with us. No analytics, no adverts. Your mail and sign-ins stay on your computer.</p></li>
-    <li><h3>Free, and open to read</h3><p>All of it is free software under the GPL. Read the code, change it, or tell us what's wrong with it on GitHub.</p></li>
-    <li><h3>Updated with everything else</h3><p>Our signed packages come through apt, dnf or zypper, so new versions arrive with your normal system updates.</p></li>
+    <li><h3>Free, and it stays yours</h3><p>No paid tier, no adverts, no account to make with us. We run no servers for our apps, so your mail and sign-ins stay on your computer.</p></li>
+    <li><h3>Open to the last line</h3><p>Both apps are free software under the GPL. Read the code, change it, or tell us what's wrong with it on GitHub.</p></li>
+    <li><h3>Always up to date</h3><p>Signed packages come through apt, dnf or zypper. New features and security fixes arrive with your normal system updates.</p></li>
   </ul>
 </section>
 
 <section class="install" id="install">
   <div class="wrap install-in">
     <div>
-      <h2>Make yourself at home.</h2>
-      <p class="lead">Choose your apps and your system, then paste the commands into a terminal. After that, updates look after themselves.</p>
+      <h2>Two commands from now, it's yours.</h2>
+      <p class="lead">Pick your apps and your system, then paste this into a terminal. Free, no sign-up, and updates arrive with the rest of your system.</p>
     </div>
     <form class="builder" onsubmit="return false">
       <fieldset>
