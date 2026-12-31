@@ -4,8 +4,10 @@ What changed on kosmicapps.com, newest first. Add an entry with every change tha
 `AGENTS.md` says how. This file is public.
 
 ## Left to do
-- Retake the KosmicWorkspace screenshots. Since 0.2.1 the status bar also has home and sleep buttons, which
-  the pictures don't show.
+- KosmicWorkspace screenshots: **leave them until the next major update.** The owner decided this on 2026-12-31.
+  They only lack the home and sleep buttons that 0.2.1 added to the status bar. When they're retaken, use the
+  same wallpaper, theme, window size and invented content (`tools/screenshots/`), and compare each with the
+  one it replaces. Keep the old one if the new one doesn't look at least as good.
 
 ## 2026-12-31
 - **KosmicWorkspace 0.2.1:** its page now covers sleeping apps, under "Let them sleep" and "Moving fast".
