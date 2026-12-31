@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KosmicApps: native apps made only for the COSMIC desktop</title>
-  <meta name="description" content="Fast, native apps built in Rust for the COSMIC desktop, and nothing else. KosmicMail for your email, KosmicWorkspace for Slack, Teams, Gmail and the rest. No Electron. Free and open source.">
+  <title>KosmicApps: native email and web apps for the COSMIC desktop</title>
+  <meta name="description" content="Native Linux apps made only for the COSMIC desktop: KosmicMail, a fast email client, and KosmicWorkspace for Slack, Teams and Gmail. Built in Rust, no Electron, free.">
   <link rel="canonical" href="https://kosmicapps.com/">
   <meta property="og:url" content="https://kosmicapps.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KosmicApps">
-  <meta property="og:title" content="KosmicApps: native apps made only for the COSMIC desktop">
-  <meta property="og:description" content="Fast, native apps built in Rust for the COSMIC desktop, and nothing else. KosmicMail for your email, KosmicWorkspace for Slack, Teams, Gmail and the rest. No Electron. Free and open source.">
+  <meta property="og:title" content="KosmicApps: native email and web apps for the COSMIC desktop">
+  <meta property="og:description" content="Native Linux apps made only for the COSMIC desktop: KosmicMail, a fast email client, and KosmicWorkspace for Slack, Teams and Gmail. Built in Rust, no Electron, free.">
   <meta property="og:image" content="https://kosmicapps.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/site.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kosmicapps.com/#org", "name": "KosmicApps", "url": "https://kosmicapps.com/", "logo": "https://kosmicapps.com/assets/img/apple-touch-icon.png", "email": "hello@kosmicapps.com", "sameAs": ["https://github.com/KosmicApps"]}, {"@type": "WebSite", "@id": "https://kosmicapps.com/#site", "name": "KosmicApps", "url": "https://kosmicapps.com/", "publisher": {"@id": "https://kosmicapps.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://kosmicapps.com/mail/#app", "name": "KosmicMail", "url": "https://kosmicapps.com/mail/", "description": "A native email client for the COSMIC desktop on Linux, for Gmail, Outlook and any IMAP account.", "applicationCategory": "CommunicationApplication", "operatingSystem": "Linux", "image": "https://kosmicapps.com/assets/img/mail/ticket-2200.webp", "screenshot": "https://kosmicapps.com/assets/img/mail/ticket-2200.webp", "downloadUrl": "https://github.com/KosmicApps/KosmicMail/releases/latest", "sameAs": ["https://github.com/KosmicApps/KosmicMail"], "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://kosmicapps.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://kosmicapps.com/workspace/#app", "name": "KosmicWorkspace", "url": "https://kosmicapps.com/workspace/", "description": "A native app for the COSMIC desktop on Linux that keeps Slack, Teams, Gmail and any other website in one window.", "applicationCategory": "BusinessApplication", "operatingSystem": "Linux", "image": "https://kosmicapps.com/assets/img/workspace/chat-2200.webp", "screenshot": "https://kosmicapps.com/assets/img/workspace/chat-2200.webp", "downloadUrl": "https://github.com/KosmicApps/KosmicWorkspace/releases/latest", "sameAs": ["https://github.com/KosmicApps/KosmicWorkspace"], "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://kosmicapps.com/#org"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +82,7 @@
     </div>
     <div>
       <p class="lead">Gmail, Outlook, iCloud, Fastmail or your own server, in one beautiful window. It's light on memory, silent when idle, and your mail goes straight from your provider to you.</p>
-      <div class="row"><a class="button" href="/mail/">Tour KosmicMail</a></div>
+      <div class="row"><a class="button" href="/mail/">Tour KosmicMail</a><a class="button quiet" href="/cosmic-email-client/">Compare mail apps</a></div>
     </div>
   </div>
   <div class="shot"><img src="/assets/img/mail/ticket-2200.webp" srcset="/assets/img/mail/ticket-1100.webp 1100w, /assets/img/mail/ticket-2200.webp 2200w" sizes="(max-width: 1440px) 94vw, 1330px" width="2200" height="1492" alt="KosmicMail with two accounts in the sidebar and a train ticket email open, adapted to dark mode" loading="lazy"></div>
@@ -100,7 +101,7 @@
     </div>
     <div>
       <p class="lead">Ferdium and its cousins put your web apps inside yet another web app. KosmicWorkspace puts them inside a real one: a native COSMIC window, with full Chromium power for the pages and nothing wasted around them.</p>
-      <div class="row"><a class="button" href="/workspace/">Explore KosmicWorkspace</a></div>
+      <div class="row"><a class="button" href="/workspace/">Explore KosmicWorkspace</a><a class="button quiet" href="/ferdium-alternative/">Compare with Ferdium</a></div>
     </div>
   </div>
   <div class="follow">
@@ -176,6 +177,7 @@ sudo apt install kosmicmail kosmic-workspace</pre>
       <p>The names of other services are trademarks of their owners.</p>
     </div>
     <div><b>Apps</b><ul><li><a href="/mail/">KosmicMail</a></li><li><a href="/workspace/">KosmicWorkspace</a></li><li><a href="/#install">Install</a></li></ul></div>
+    <div><b>Compare</b><ul><li><a href="/cosmic-email-client/">Email clients for COSMIC</a></li><li><a href="/ferdium-alternative/">Ferdium alternative</a></li><li><a href="/workspace-app-alternatives/">Rambox and Franz alternatives</a></li></ul></div>
     <div><b>Source</b><ul><li><a href="https://github.com/KosmicApps/KosmicMail">KosmicMail</a></li><li><a href="https://github.com/KosmicApps/KosmicWorkspace">KosmicWorkspace</a></li><li><a href="https://github.com/KosmicApps/packages">Packages</a></li></ul></div>
     <div><b>Help</b><ul><li><a href="mailto:hello@kosmicapps.com">Email us</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
   </div>

@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kosmicapps.com/</loc></url>
-  <url><loc>https://kosmicapps.com/mail/</loc></url>
-  <url><loc>https://kosmicapps.com/privacy/</loc></url>
-  <url><loc>https://kosmicapps.com/workspace/</loc></url>
+  <url><loc>https://kosmicapps.com/cosmic-email-client/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://kosmicapps.com/ferdium-alternative/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://kosmicapps.com/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://kosmicapps.com/mail/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://kosmicapps.com/privacy/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://kosmicapps.com/workspace-app-alternatives/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://kosmicapps.com/workspace/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>

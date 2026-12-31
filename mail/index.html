@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KosmicMail: the native mail app for the COSMIC desktop</title>
-  <meta name="description" content="Gmail, Outlook, iCloud and any IMAP account in a fast, native mail app made only for the COSMIC desktop. Written in Rust, frosted glass and all. Free and open source.">
+  <title>KosmicMail: the email client for the COSMIC desktop on Linux</title>
+  <meta name="description" content="A fast, native email client for the COSMIC desktop on Linux. Gmail, Outlook, iCloud and any IMAP account, in Rust, with your theme and frosted glass. Free and open source.">
   <link rel="canonical" href="https://kosmicapps.com/mail/">
   <meta property="og:url" content="https://kosmicapps.com/mail/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="KosmicApps">
-  <meta property="og:title" content="KosmicMail: the native mail app for the COSMIC desktop">
-  <meta property="og:description" content="Gmail, Outlook, iCloud and any IMAP account in a fast, native mail app made only for the COSMIC desktop. Written in Rust, frosted glass and all. Free and open source.">
+  <meta property="og:title" content="KosmicMail: the email client for the COSMIC desktop on Linux">
+  <meta property="og:description" content="A fast, native email client for the COSMIC desktop on Linux. Gmail, Outlook, iCloud and any IMAP account, in Rust, with your theme and frosted glass. Free and open source.">
   <meta property="og:image" content="https://kosmicapps.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/site.js" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kosmicapps.com/#org", "name": "KosmicApps", "url": "https://kosmicapps.com/", "logo": "https://kosmicapps.com/assets/img/apple-touch-icon.png", "email": "hello@kosmicapps.com", "sameAs": ["https://github.com/KosmicApps"]}, {"@type": "WebSite", "@id": "https://kosmicapps.com/#site", "name": "KosmicApps", "url": "https://kosmicapps.com/", "publisher": {"@id": "https://kosmicapps.com/#org"}}, {"@type": "SoftwareApplication", "@id": "https://kosmicapps.com/mail/#app", "name": "KosmicMail", "url": "https://kosmicapps.com/mail/", "description": "A native email client for the COSMIC desktop on Linux, for Gmail, Outlook and any IMAP account.", "applicationCategory": "CommunicationApplication", "operatingSystem": "Linux", "image": "https://kosmicapps.com/assets/img/mail/ticket-2200.webp", "screenshot": "https://kosmicapps.com/assets/img/mail/ticket-2200.webp", "downloadUrl": "https://github.com/KosmicApps/KosmicMail/releases/latest", "sameAs": ["https://github.com/KosmicApps/KosmicMail"], "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": "https://kosmicapps.com/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "KosmicApps", "item": "https://kosmicapps.com/"}, {"@type": "ListItem", "position": 2, "name": "KosmicMail", "item": "https://kosmicapps.com/mail/"}]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,7 +46,7 @@
   <div class="wrap">
     <p class="app-id"><img src="/assets/img/mail.svg" alt="" width="60" height="60">KosmicMail</p>
     <h1>Email, finally worthy of your desktop.</h1>
-    <p class="lead">Every account you have, in a native Rust app made for COSMIC and nothing else. It sips memory, wears your theme and never lets a stranger near your mail.</p>
+    <p class="lead">Every account you have, in a native Rust email client made for the COSMIC desktop and nothing else. It sips memory, wears your theme and never lets a stranger near your mail.</p>
     <div class="row"><a class="button" href="/#install">Install KosmicMail</a><a class="button quiet" href="https://github.com/KosmicApps/KosmicMail">View the source</a></div>
     <div class="shot"><img src="/assets/img/mail/newsletter-2200.webp" srcset="/assets/img/mail/newsletter-1100.webp 1100w, /assets/img/mail/newsletter-2200.webp 2200w" sizes="(max-width: 1440px) 94vw, 1330px" width="2200" height="1492" alt="KosmicMail with two accounts, an inbox, and a newsletter open in the reader" fetchpriority="high"></div>
   </div>
@@ -71,6 +72,7 @@
       <tr><th scope="row">Newsletters at night</th><td>Often a bright white rectangle</td><td>Adapted to your dark theme</td></tr>
     </tbody>
   </table>
+  <p class="fine">Weighing up your options? See <a href="/cosmic-email-client/">email clients for COSMIC compared</a>, from Thunderbird to Geary.</p>
 </section>
 
 <section class="tour wrap" aria-label="A tour of KosmicMail">
@@ -129,6 +131,7 @@
       <p>The names of other services are trademarks of their owners.</p>
     </div>
     <div><b>Apps</b><ul><li><a href="/mail/">KosmicMail</a></li><li><a href="/workspace/">KosmicWorkspace</a></li><li><a href="/#install">Install</a></li></ul></div>
+    <div><b>Compare</b><ul><li><a href="/cosmic-email-client/">Email clients for COSMIC</a></li><li><a href="/ferdium-alternative/">Ferdium alternative</a></li><li><a href="/workspace-app-alternatives/">Rambox and Franz alternatives</a></li></ul></div>
     <div><b>Source</b><ul><li><a href="https://github.com/KosmicApps/KosmicMail">KosmicMail</a></li><li><a href="https://github.com/KosmicApps/KosmicWorkspace">KosmicWorkspace</a></li><li><a href="https://github.com/KosmicApps/packages">Packages</a></li></ul></div>
     <div><b>Help</b><ul><li><a href="mailto:hello@kosmicapps.com">Email us</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
   </div>

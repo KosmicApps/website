@@ -140,6 +140,17 @@ h2 { font: 780 clamp(38px, 5.4vw, 80px)/1 var(--sans); letter-spacing: -.042em; 
 .versus th:nth-child(3), .versus td:nth-child(3) { background: color-mix(in srgb, var(--accent) 12%, transparent); font-weight: 660; }
 .versus thead th:nth-child(3) { border-radius: 16px 16px 0 0; }
 .versus tbody tr:last-child > * { border-bottom: 0; }
+.versus > .fine { margin-top: 28px; }
+.versus a, .how .fine a, .creed a { color: var(--accent-text); }
+/* More than two apps: one row each, with ours highlighted. */
+.scroll { overflow-x: auto; margin-top: clamp(32px, 4vw, 56px); }
+.versus.wide table { margin-top: 0; min-width: 860px; table-layout: auto; }
+.versus.wide thead th { color: var(--muted); font-weight: 500; }
+.versus.wide tbody th { padding-left: 24px; color: var(--text); font-weight: 660; white-space: nowrap; }
+.versus.wide td:nth-child(n), .versus.wide thead th:nth-child(n) { background: none; border-radius: 0; font-weight: 400; color: var(--muted); }
+.versus.wide .ours > :nth-child(n) { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--text); font-weight: 660; border-bottom: 0; }
+.versus.wide .ours > :first-child { border-radius: 16px 0 0 16px; }
+.versus.wide .ours > :last-child { border-radius: 0 16px 16px 0; }
 .versus tbody tr:last-child td:nth-child(3) { border-radius: 0 0 16px 16px; }
 
 /* Install */
@@ -217,7 +228,7 @@ h2 { font: 780 clamp(38px, 5.4vw, 80px)/1 var(--sans); letter-spacing: -.042em; 
 .article code { font: 500 .88em var(--mono); background: var(--raised); border-radius: 6px; padding: 2px 7px; overflow-wrap: anywhere; }
 
 footer { border-top: 1px solid var(--line); padding-block: 48px 60px; font-size: 15px; color: var(--muted); }
-.foot { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, .6fr)); gap: 36px clamp(24px, 4vw, 64px); }
+.foot { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(4, minmax(0, .6fr)); gap: 36px clamp(24px, 4vw, 64px); }
 .foot p { max-width: 38em; }
 .foot p + p { margin-top: 12px; }
 .foot b { display: block; color: var(--text); margin-bottom: 8px; font-weight: 660; }
@@ -241,13 +252,14 @@ footer { border-top: 1px solid var(--line); padding-block: 48px 60px; font-size:
 }
 @media (max-width: 640px) {
   /* One comparison to a row, with the two sides under its name. */
-  .versus thead { display: none; }
-  .versus table, .versus tbody, .versus tr, .versus th, .versus td { display: block; }
-  .versus tr { padding-block: 18px; border-bottom: 1px solid var(--line); }
-  .versus th, .versus td { padding: 4px 0; border: 0; }
-  .versus td:nth-child(2)::before { content: "Others: "; }
-  .versus td:nth-child(3)::before { content: "Ours: "; }
-  .versus td:nth-child(3) { background: none; color: var(--accent-text); }
+  .versus:not(.wide) thead { display: none; }
+  .versus:not(.wide) table, .versus:not(.wide) tbody, .versus:not(.wide) tr, .versus:not(.wide) th, .versus:not(.wide) td { display: block; }
+  .versus:not(.wide) tr { padding-block: 18px; border-bottom: 1px solid var(--line); }
+  .versus:not(.wide) th, .versus:not(.wide) td { padding: 4px 0; border: 0; }
+  .versus:not(.wide) td:nth-child(2)::before { content: "Others: "; }
+  .versus:not(.wide) td:nth-child(3)::before { content: "Ours: "; }
+  .versus:not(.wide) td:nth-child(3) { background: none; color: var(--accent-text); }
+  .versus.named:not(.wide) td:nth-child(n)::before { content: attr(data-app) ": "; }
 }
 @media (max-width: 520px) {
   body { font-size: 17px; }

@@ -2,10 +2,14 @@
 """Builds the site's pages from src/. Run it from anywhere after changing src/, and commit both.
 
 Each file in src/ starts with `title:`, `description:` and `path:` lines, then a blank line, then the
-page's content. {{name}} is replaced with the part of that name below."""
+page's content. {{name}} is replaced with the part of that name below. `crumb:` is the page's short name
+for search engines, and `robots:` sets what they may do with it."""
+import datetime
 import html
+import json
 import pathlib
 import re
+import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://kosmicapps.com"
@@ -17,7 +21,7 @@ LAYOUT = """<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{title}</title>
   <meta name="description" content="{description}">
-  {canonical}<meta property="og:type" content="website">
+  {canonical}{robots}<meta property="og:type" content="website">
   <meta property="og:site_name" content="KosmicApps">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{description}">
@@ -33,6 +37,7 @@ LAYOUT = """<!DOCTYPE html>
   <link rel="stylesheet" href="/assets/css/site.css">
   <script src="/assets/js/theme.js"></script>
   <script src="/assets/js/site.js" defer></script>
+  {data}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,6 +64,7 @@ LAYOUT = """<!DOCTYPE html>
       <p>The names of other services are trademarks of their owners.</p>
     </div>
     <div><b>Apps</b><ul><li><a href="/mail/">KosmicMail</a></li><li><a href="/workspace/">KosmicWorkspace</a></li><li><a href="/#install">Install</a></li></ul></div>
+    <div><b>Compare</b><ul><li><a href="/cosmic-email-client/">Email clients for COSMIC</a></li><li><a href="/ferdium-alternative/">Ferdium alternative</a></li><li><a href="/workspace-app-alternatives/">Rambox and Franz alternatives</a></li></ul></div>
     <div><b>Source</b><ul><li><a href="https://github.com/KosmicApps/KosmicMail">KosmicMail</a></li><li><a href="https://github.com/KosmicApps/KosmicWorkspace">KosmicWorkspace</a></li><li><a href="https://github.com/KosmicApps/packages">Packages</a></li></ul></div>
     <div><b>Help</b><ul><li><a href="mailto:hello@kosmicapps.com">Email us</a></li><li><a href="/privacy/">Privacy policy</a></li></ul></div>
   </div>
@@ -113,6 +119,45 @@ def tour():
   </div>"""
 
 
+# What search engines are told about each app and page (schema.org).
+ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "KosmicApps", "url": f"{SITE}/",
+       "logo": f"{SITE}/assets/img/apple-touch-icon.png", "email": "hello@kosmicapps.com", "sameAs": ["https://github.com/KosmicApps"]}
+
+
+def app(name, path, category, about, shot):
+    repo = f"https://github.com/KosmicApps/{name}"
+    return {"@type": "SoftwareApplication", "@id": f"{SITE}{path}#app", "name": name, "url": f"{SITE}{path}", "description": about,
+            "applicationCategory": category, "operatingSystem": "Linux", "image": f"{SITE}/assets/img/{shot}-2200.webp",
+            "screenshot": f"{SITE}/assets/img/{shot}-2200.webp", "downloadUrl": f"{repo}/releases/latest", "sameAs": [repo],
+            "license": "https://www.gnu.org/licenses/gpl-3.0.html", "isAccessibleForFree": True,
+            "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@id": f"{SITE}/#org"}}
+
+
+MAIL = app("KosmicMail", "/mail/", "CommunicationApplication", "A native email client for the COSMIC desktop on Linux, for Gmail, Outlook and any IMAP account.", "mail/ticket")
+WORKSPACE = app("KosmicWorkspace", "/workspace/", "BusinessApplication", "A native app for the COSMIC desktop on Linux that keeps Slack, Teams, Gmail and any other website in one window.", "workspace/chat")
+APPS = {"/": [MAIL, WORKSPACE], "/mail/": [MAIL], "/workspace/": [WORKSPACE]}
+
+
+def structured(meta):
+    path = meta["path"]
+    if "robots" in meta:
+        return ""
+    graph = [ORG, {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "KosmicApps", "url": f"{SITE}/", "publisher": {"@id": f"{SITE}/#org"}}]
+    graph += APPS.get(path, [])
+    if path != "/":
+        names = [("KosmicApps", "/"), (meta.get("crumb") or meta["title"].split(":")[0].split(" · ")[0], path)]
+        graph.append({"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": i, "name": name, "item": SITE + p} for i, (name, p) in enumerate(names, 1)]})
+    text = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False).replace("<", "\\u003c")
+    return f'<script type="application/ld+json">{text}</script>'
+
+
+def changed(source):
+    """The day a page's text last changed: today if it has uncommitted changes, or else its last commit."""
+    git = lambda *args: subprocess.run(["git", *args, "--", source], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    return datetime.date.today().isoformat() if git("status", "--porcelain") else git("log", "-1", "--format=%cs")
+
+
 def build(source):
     head, _, content = source.read_text().partition("\n\n")
     meta = dict(line.split(": ", 1) for line in head.splitlines())
@@ -123,17 +168,18 @@ def build(source):
     current = lambda p: ' aria-current="page"' if path == p else ""
     page = LAYOUT.format(title=html.escape(meta["title"]), description=html.escape(meta["description"]), site=SITE,
                          canonical="" if path.endswith(".html") else f'<link rel="canonical" href="{SITE}{path}">\n  <meta property="og:url" content="{SITE}{path}">\n  ',
+                         robots=f'<meta name="robots" content="{meta["robots"]}">\n  ' if "robots" in meta else "", data=structured(meta),
                          mail=current("/mail/"), workspace=current("/workspace/"), content=content.strip())
     out = ROOT / path.strip("/")
     if not path.endswith(".html"):
         out = out / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page)
-    return path
+    return path, changed(source)
 
 
-paths = [build(p) for p in sorted((ROOT / "src").glob("*.html"))]
-urls = "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in paths if not p.endswith(".html"))
+pages = [build(p) for p in sorted((ROOT / "src").glob("*.html"))]
+urls = "".join(f"  <url><loc>{SITE}{p}</loc><lastmod>{day}</lastmod></url>\n" for p, day in pages if not p.endswith(".html"))
 (ROOT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
 (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-print("Built", ", ".join(paths))
+print("Built", ", ".join(p for p, _ in pages))
