@@ -18,3 +18,5 @@ python3 tools/build.py && python3 -m http.server 8000
 ```
 
 Every screenshot shows the real app with invented people. Never use real mail or messages.
+
+Changing the site? `AGENTS.md` says how, and `HISTORY.md` lists what has changed.

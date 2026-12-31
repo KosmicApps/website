@@ -1,0 +1,34 @@
+# History
+
+What changed on kosmicapps.com, newest first. Add an entry with every change that goes live;
+`AGENTS.md` says how. This file is public.
+
+## Left to do
+- Retake the KosmicWorkspace screenshots. Since 0.2.1 the status bar also has home and sleep buttons, which
+  the pictures don't show.
+
+## 2026-12-31
+- **KosmicWorkspace 0.2.1:** its page now covers sleeping apps, under "Let them sleep" and "Moving fast".
+- Added `AGENTS.md`, `CLAUDE.md` and this file, so that everyone updating the site works the same way.
+- **Search:** new pages comparing KosmicWorkspace with Ferdium, Rambox, Franz and Station, and KosmicMail with
+  other email clients on COSMIC. Titles and descriptions use the words people search for, and search engines
+  get structured data and a dated sitemap.
+- **New look for the app pages:** the home, mail and workspace pages are rewritten around what sets the apps
+  apart, with comparison tables and measured figures for KosmicMail. Every screenshot was retaken on COSMIC's own
+  compositor, with invented mail and pages.
+
+## 2026-12-30
+- **KosmicWorkspace 0.2:** more services, unread counts and downloads.
+- New KosmicApps icon, and an explanation of KosmicMail's Gmail access.
+- **Became the KosmicApps website,** at kosmicapps.com, for both apps. Before this it was CosmicMail's.
+
+## 2026-12-18
+- Explained automatic updates through the package repository.
+- Relaunched with real screenshots of the app, taken against invented mail, in place of a drawn window. The
+  Schibsted Grotesk font arrived, served from the site itself.
+
+## 2026-12-16
+- New blue envelope icon and blue colours.
+
+## 2026-12-15
+- First website, with a home page and privacy policy, then redesigned the same day.
